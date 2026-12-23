@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" translate="no" class="notranslate">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Capítulo 26 — O Jogo</title>
 <meta name="robots" content="noindex,nofollow">
@@ -138,6 +139,7 @@ input.f{width:100%;min-height:54px;padding:10px 14px;background:#0a0a0a;color:va
     <p class="tw" id="ltw"></p>
     <div class="cd" role="timer" aria-live="off"><div><b id="cdD">00</b><span>dias</span></div><div><b id="cdH">00</b><span>horas</span></div><div><b id="cdM">00</b><span>min</span></div><div><b id="cdS">00</b><span>seg</span></div></div>
     <div class="when">Sábado · 26/12 · 15h</div>
+    <button class="btn" id="ib1" type="button" style="margin-top:14px" hidden>Instalar no celular</button>
     <p class="mini">Guarde esta página. No dia, você vai digitar aqui o código do seu papel lacrado.</p>
   </section>
 
@@ -271,6 +273,7 @@ details li{margin:6px 0}
   </main>
 
 <style>
+.app .inst{display:none}
 .inst .tg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0 10px}
 .inst ol{padding-left:20px;margin:6px 0;font:15px/1.55 Inter,sans-serif;color:#d8d2c6}
 .inst li{margin:6px 0}
@@ -279,8 +282,9 @@ details li{margin:6px 0}
   <details class="inst" id="inst">
     <summary>Salvar esta página no celular</summary>
     <p class="mini" style="margin-top:0">Ela vira um ícone na tela inicial, como um app. Seu código fica guardado neste navegador.</p>
+    <button class="btn" id="ib2" type="button" hidden>Instalar no celular</button><p class="mini" id="iok" hidden>Instalado! Procure o ícone 26 na sua tela inicial.</p>
     <div class="tg" role="tablist"><button class="tab" role="tab" data-os="a" aria-selected="true">Android</button><button class="tab" role="tab" data-os="i" aria-selected="false">iPhone</button></div>
-    <ol id="osA"><li>Abra esta página no <b>Chrome</b>.</li><li>Toque nos <b>três pontinhos</b> no canto superior direito.</li><li>Escolha <b>Adicionar à tela inicial</b> e confirme.</li></ol>
+    <ol id="osA"><li>Abra esta página no <b>Chrome</b>.</li><li>Toque nos <b>três pontinhos</b> no canto superior direito.</li><li>Escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b> e confirme.</li></ol>
     <ol id="osI" hidden><li>Abra esta página no <b>Safari</b>.</li><li>Toque no botão <b>Compartilhar</b> (o quadrado com a seta para cima).</li><li>Escolha <b>Adicionar à Tela de Início</b> e toque em <b>Adicionar</b>.</li></ol>
     <p class="mini">Abriu pelo WhatsApp? Toque nos três pontinhos e escolha abrir no navegador primeiro.</p>
   </details>
@@ -515,6 +519,12 @@ $('shC').addEventListener('click',async()=>{const t=$('shT');let ok=false;try{aw
 document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(shTm);$('sheet').hidden=true}});
 $('shX').addEventListener('click',()=>{$('sheet').hidden=true});
 $('fbar').hidden=/^https?:$/.test(location.protocol);
+let ipr=null;const ibs=v=>{$('ib1').hidden=$('ib2').hidden=!v};
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ipr=e;ibs(true)});
+window.addEventListener('appinstalled',()=>{ipr=null;ibs(false);$('iok').hidden=false});
+['ib1','ib2'].forEach(i=>$(i).addEventListener('click',async()=>{if(!ipr)return;const p=ipr;ipr=null;ibs(false);p.prompt();try{const c=await p.userChoice;if(c.outcome!=='accepted')$('inst').open=true}catch(e){}}));
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)document.documentElement.classList.add('app');
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 window.addEventListener('hashchange',()=>route());
 route();
 }
