@@ -1,2 +1,3 @@
-# capitulo26
-Algumas páginas ainda não foram escritas. Quando o relógio zerar, o Autor abre o manuscrito e cada um descobre o seu papel.
+# Capítulo 26
+
+Jogo de festa. Abra pelo link da página, não por aqui: o código tem spoilers.
