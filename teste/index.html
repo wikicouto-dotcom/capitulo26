@@ -250,7 +250,8 @@ details li{margin:6px 0}
     <section class="acts">
       <h3>Ações do time</h3>
       <p class="muted">Seu time pode lançar um duelo por capítulo. Quem é desafiado escolhe o jogo; o vencedor leva +2.</p>
-      <a class="btn ghost" id="duelo" href="#">Desafiar o time adversário</a>
+      <a class="btn ghost" id="duelo" href="#">Desafiar alguém do outro time</a>
+      <div id="riv" hidden><p class="mini" id="rivp"></p><div id="rivl"></div></div>
       <div id="acz" hidden>
         <p class="mini">Só uma acusação na festa toda. Acertou o Vidente do time em que você está infiltrado: +3. Errou: −2.</p>
         <input class="f" id="accn" maxlength="30" placeholder="Nome de quem é o Vidente" style="text-transform:none;letter-spacing:0;font-weight:400;font-size:16px;margin-top:8px;text-align:left" aria-label="Nome do suspeito de ser o Vidente">
@@ -419,10 +420,19 @@ function open(k){
   if(r==='i'){$('role').textContent='Infiltrado';$('rdesc').textContent='Você finge ser de '+T.n+', mas pertence a '+R.n+'. Seus pontos vão para '+R.n+'. Mostre só a missão de fachada; a verdadeira é segredo. Você não conhece a fala do Vidente. Toque na carta para fechar: fechada, sua tela parece a de um membro comum.';$('fala').hidden=true}
   sec.classList.remove('open');$('tapme').hidden=false;$('cbk').innerHTML=cardBack(t);$('cft').innerHTML=cardFront(k);tabC=Math.max(0,Math.min(2,unlocked()-1));$('acz').hidden=true;$('accn').value=st.get(my('acc'))||'';$('accn').readOnly=!!st.get(my('acc'));$('acc').textContent=st.get(my('acc'))?'Reenviar minha acusação':'Acusar o Vidente';
   $('duelo').href=wa(`#${code} #DUELO\n${T.n} desafia o time adversário para um duelo!`);
+  $('riv').hidden=true;$('duelo').onclick=rivais;
   $('acc').onclick=e=>{const n=$('accn').value.trim();if(!n){e.preventDefault();$('accn').focus();return}st.set(my('acc'),n);$('accn').readOnly=true;setTimeout(()=>{$('acc').textContent='Reenviar minha acusação'},400);$('acc').href=wa(`#${code} #ACUSA\nAcho que o Vidente é: ${n}`)};
   tabs();oi();
 }
 
+async function rivais(e){e.preventDefault();const d=$('riv'),l=$('rivl'),[code,t]=SLOTS[K];if(!d.hidden){d.hidden=true;return}
+  l.textContent='';$('rivp').textContent='Procurando quem está na festa...';d.hidden=false;let x=null;
+  try{const c=new AbortController(),q=setTimeout(()=>c.abort(),7000);x=await fetch(API+'/rivais?sala='+SALA+'&codigo='+code,{signal:c.signal}).then(r=>r.ok?r.json():null).finally(()=>clearTimeout(q))}catch(z){}
+  if(!Array.isArray(x)){d.hidden=true;folha('Não consegui avisar o Autor','A internet pode ter caído. Mande pelo WhatsApp e diga quem você quer desafiar.',`#${code} #DUELO
+Desafio do time ${TEAM[t].n}.`);return}
+  $('rivp').textContent=x.length?'Quem você quer desafiar?':'Ninguém do outro time entrou ainda. Tente daqui a pouco.';
+  x.forEach(p=>{const a=document.createElement('a');a.className='btn ghost row';a.textContent=p.nome;a.href=wa(`#${code} #DUELO #V${p.v}
+Desafio: ${p.nome}`);a.addEventListener('click',()=>setTimeout(()=>{d.hidden=true},50));l.append(a)})}
 function habR(){
   const c=CARDS[K],code=SLOTS[K][0],ok=st.get(my('hab')),h=$('hab');
   if(c.u==='passiva'){h.innerHTML='<div class="habn">Habilidade sempre ativa</div><p>Você não precisa fazer nada. O Autor cuida do truque.</p>';return}

@@ -167,6 +167,13 @@ input.i,select.i,textarea.i{width:100%;min-height:44px;padding:8px 12px;backgrou
 .tie{margin-top:2vh;min-height:56px;padding:12px 30px;border:2px solid #d0142c;background:#d0142c;color:#fff;font:clamp(20px,2.2vw,36px)/1 Anton,Impact,sans-serif;text-transform:uppercase;cursor:pointer;box-shadow:0 0 40px #d0142c88}
 .tie:focus-visible{outline:3px solid #fff;outline-offset:4px}
 .st.du .gl{font-size:clamp(40px,6vw,100px)}
+.fgn{position:absolute;left:-15%;right:-15%;top:100%;margin-top:2.2vh;font:clamp(20px,2.3vw,40px)/1 Anton,Impact,sans-serif;text-transform:uppercase;color:#fff;text-shadow:0 2px 12px #000,0 0 24px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fg.win .fgn{margin-top:5vh}.fg.lose .fgn{margin-top:7vh}
+.strip{position:absolute;left:50%;bottom:3vh;transform:translateX(-50%);z-index:4;display:flex;background:#0c0b0be6;border:1px solid #ffffff2e;border-top:3px solid #d0142c}.strip[hidden],.nov[hidden]{display:none}
+.strip div{padding:1.1vh 2.2vw;font:600 clamp(13px,1.15vw,20px) Inter,sans-serif;color:#d8d2c6;text-align:center}.strip div+div{border-left:1px solid #ffffff1c}.strip b{display:block;font:400 clamp(26px,3vw,54px)/1.05 Anton,Impact,sans-serif;color:#f4f1ea}.strip .L b{color:#f2a93b}.strip .S b{color:#ff3a52}
+.nov{position:absolute;right:2.5vw;top:4vh;z-index:7;display:flex;gap:1.2vw;align-items:center;max-width:42vw;padding:2vh 2vw;background:#0c0b0bf2;border:1px solid #ffffff30;border-left:6px solid #d0142c;box-shadow:0 20px 80px #000;text-align:left;animation:nvi 5s both}.nov svg{width:clamp(36px,4vw,72px);height:clamp(36px,4vw,72px);flex:none}.nov b{display:block;font:400 clamp(24px,2.5vw,46px)/1.1 Anton,Impact,sans-serif;text-transform:uppercase}.nov span{font:600 clamp(14px,1.35vw,24px)/1.35 Inter,sans-serif;color:#d8d2c6}
+@keyframes nvi{0%{opacity:0;transform:translateX(60%)}8%,90%{opacity:1;transform:none}100%{opacity:0;transform:translateX(30%)}}
+.st.du .ar{height:51vh}.st.du .fg{width:calc(43vh*200/262);margin-top:-23vh}.st.du .tie{margin-top:4.5vh}
 .cast{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1.1vw;margin-top:2.4vh}
 .cast>div{aspect-ratio:200/262;animation:deal .7s cubic-bezier(.2,1.2,.4,1) both}
 @keyframes deal{from{opacity:0;transform:translateY(60vh) rotate(24deg)}to{opacity:1;transform:none}}
@@ -213,6 +220,7 @@ input.i,select.i,textarea.i{width:100%;min-height:44px;padding:8px 12px;backgrou
   <div id="ghosts"></div>
   <div class="vig"></div>
   <div class="stage"><div class="st" id="stage"></div></div>
+  <div class="strip" id="strip" hidden></div><div class="nov" id="nov" role="status" hidden></div>
   <div class="scan"></div><div class="tgrain"></div><div class="flash" id="flash"></div>
   <div class="ctl" id="ctl"></div>
 </div>
@@ -343,7 +351,7 @@ const realT=k=>SLOTS[k][2]==='i'?(SLOTS[k][1]==='L'?'S':'L'):SLOTS[k][1];
 const roleN={m:'Membro',v:'Vidente',i:'Infiltrado'};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const blank=()=>({n:8,names:{},log:[],duels:[],accs:[],votes:{L:null,S:null},hint:{L:false,S:false},ch:0,tv:'intro',habs:[],adv:{L:false,S:false},roll:null,arena:null,avisos:[],seen:{},plc:null});
+const blank=()=>({n:8,names:{},log:[],duels:[],accs:[],votes:{L:null,S:null},hint:{L:false,S:false},ch:0,tv:'intro',habs:[],adv:{L:false,S:false},roll:null,arena:null,avisos:[],seen:{},plc:null,volta:null});
 const API='https://capitulo26.wikinerds22.workers.dev',SALA=new URLSearchParams(location.search).get('sala')==='teste'?'teste':'festa',CK='c26_autor_'+SALA;
 const LISTAS=['log','duels','accs','habs','avisos'],J=JSON.stringify,obj=x=>x&&typeof x==='object'&&!Array.isArray(x),cp=x=>JSON.parse(J(x));
 function merge(B, N, C) {
@@ -384,11 +392,12 @@ setInterval(()=>{if(!ws||ws.readyState!==1)busca()},5000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)busca()});
 function entra(m){senha='';if(m)$('lp').textContent=m;$('login').hidden=false;$('ls').focus()}
 $('lf').addEventListener('submit',async e=>{e.preventDefault();senha=$('ls').value.trim();try{const s=await pede('GET');try{localStorage.setItem('c26_senha',senha)}catch(x){}$('login').hidden=true;recebe(s);abreWs()}catch(x){if(senha)$('lp').textContent='Não consegui conectar. Verifique a internet.'}});
-const AV={duelo:k=>`<b>Duelo!</b> ${esc(nm(k))} desafiou o outro time. Marque o vencedor em Duelos.`,acusa:k=>`<b>Acusação!</b> ${esc(nm(k))} acha que descobriu o Vidente. Resolva em Duelos.`,hab:k=>`<b>${CARDS[k].h}</b> · ${esc(nm(k))} (${CARDS[k].n}). ${esc(tip(k))}`};
-function avR(){$('avs').innerHTML=S.avisos.map(a=>`<div class="av"><span>${AV[a.tipo]?AV[a.tipo](a.k):''}</span>${a.tipo==='hab'?'':'<button class="b s" data-irdue>Abrir Duelos</button>'}<button class="b s" data-av0="${a.id}">Feito</button></div>`).join('')}
+const AV={duelo:(k,a)=>`<b>Duelo!</b> ${esc(nm(k))} desafiou ${a.r>=0?esc(nm(a.r)):'o outro time'}. Marque o vencedor em Duelos.`,acusa:k=>`<b>Acusação!</b> ${esc(nm(k))} acha que descobriu o Vidente. Resolva em Duelos.`,hab:k=>`<b>${CARDS[k].h}</b> · ${esc(nm(k))} (${CARDS[k].n}). ${esc(tip(k))}`};
+function avR(){$('avs').innerHTML=S.avisos.map(a=>`<div class="av"><span>${AV[a.tipo]?AV[a.tipo](a.k,a):''}</span>${a.tipo==='hab'?'':'<button class="b s" data-irdue>Abrir Duelos</button>'}<button class="b s" data-av0="${a.id}">Feito</button></div>`).join('')}
 $('avs').addEventListener('click',e=>{const d=e.target.dataset;if(d.av0){S.avisos=S.avisos.filter(x=>String(x.id)!==d.av0);save()}else if('irdue' in d){tab='due';render();$('pane').scrollIntoView({behavior:'smooth'})}});
 let revC=0;function tvbR(){$('tvb').innerHTML=TVS.map(([id,n])=>`<button class="b s ${S.tv===id?'on':''}" data-tvs="${id}">${id==='rev'&&revC?'Confirmar Revelação?':n}</button>`).join('')}
-$('tvb').addEventListener('click',e=>{const t=e.target.dataset.tvs;if(!t)return;if(t==='rev'&&!revC&&S.tv!=='rev'){revC=setTimeout(()=>{revC=0;tvbR()},4000);tvbR();return}clearTimeout(revC);revC=0;if(t==='placar')S.plc=score();S.tv=t;save()});
+$('tvb').addEventListener('click',e=>{const t=e.target.dataset.tvs;if(!t)return;if(t==='rev'&&!revC&&S.tv!=='rev'){revC=setTimeout(()=>{revC=0;tvbR()},4000);tvbR();return}clearTimeout(revC);revC=0;trocaTv(t)});
+function trocaTv(t){if(t==='placar'||/^c\d$/.test(t))S.plc=score();if(t!=='duelo'&&t!=='d20')S.volta=null;S.tv=t;save()}
 
 
 function save(){guarda();render();envia()}
@@ -408,9 +417,10 @@ function tip(k){const men=hoje(12)?` Se for sobre ${nm(12)} (Mentiroso), respond
   return[`Infiltrado das Lanternas: ${nm(4)}.${men}`,`A pessoa escolhida conta a missão.${hoje(12)?` Se escolher ${nm(12)} (Mentiroso), quem conta a própria missão é o Detetive.`:''}`,`Ainda escondidas: ${ART.filter((_,i)=>!S.log.some(e=>e.type==='a'&&e.a===i)).join(', ')||'nenhuma'}.`,'No duelo recusado, toque em "Recusou com carta": ninguém pontua.','Ao registrar, a vantagem das Lanternas liga sozinha para o próximo d20.','Aceite um segundo duelo da Seita neste capítulo.','A missão dela troca sozinha na página e no painel.','Use o +1 da Seita no placar, até 3 vezes.','A próxima página dele já entra valendo +3.',`Infiltrado da Seita: ${nm(5)}. Acertou = "quente", errou = "frio".`,`Infiltrado das Lanternas: ${nm(4)}. Dê uma pista sobre alguém.${men}`,`Infiltrado da Seita: ${nm(5)}. Dê uma pista sobre alguém.`,'Sempre ativa: sobre ele, você responde ao contrário.','No próximo duelo da Seita, ela escolhe o jogo.'][k]}
 const rnd=()=>{const a=new Uint32Array(1);do crypto.getRandomValues(a);while(a[0]>=4294967280);return a[0]%20+1};
 function roll(){const A={...S.adv};let L,Z;do{L=A.L?[rnd(),rnd()]:[rnd()];Z=A.S?[rnd(),rnd()]:[rnd()]}while(Math.max(...L)===Math.max(...Z));
-  S.roll={id:Date.now(),L,S:Z,win:Math.max(...L)>Math.max(...Z)?'L':'S'};S.adv={L:false,S:false};S.tv='d20';save()}
+  S.roll={id:Date.now(),L,S:Z,win:Math.max(...L)>Math.max(...Z)?'L':'S'};S.adv={L:false,S:false};praDuelo('d20');save()}
 const pick=t=>{const a=SLOTS.map((_,i)=>i).filter(i=>i<S.n&&SLOTS[i][1]===t);return a[Math.floor(Math.random()*a.length)]};
-function novoDuelo(by,k){const d={id:Date.now(),by,k,res:null,f:{L:pick('L'),S:pick('S')}};S.duels.push(d);S.arena=d.id;S.tv='duelo'}
+function novoDuelo(by,k,r){const o=by==='L'?'S':'L',d={id:Date.now(),by,k,r,res:null,f:{[by]:k<0?pick(by):k,[o]:r<0?pick(o):r}};S.duels.push(d);S.arena=d.id;praDuelo('duelo')}
+function praDuelo(t){if(S.tv!=='duelo'&&S.tv!=='d20')S.volta=S.tv==='rev'?null:S.tv;S.tv=t}
 const nm=k=>S.names[k]||('Papel nº '+(k+1));
 
 function parse(txt){
@@ -419,7 +429,7 @@ function parse(txt){
   if(k<0)return{ok:false,m:'Não achei um código de jogador na mensagem.'};
   S.n=Math.max(S.n,k+1);
   const vt=SLOTS[k][1],rt=realT(k),who=nm(k);
-  if(tok.includes('DUELO')){if(S.duels.some(d=>!d.res))return{ok:false,m:'Já tem um duelo em aberto.'};novoDuelo(vt,k);return{ok:true,m:'Duelo lançado por '+TN[vt]+' ('+who+'). A luta já está na TV; marque o vencedor na aba Duelos.'}}
+  if(tok.includes('DUELO')){if(S.duels.some(d=>!d.res))return{ok:false,m:'Já tem um duelo em aberto.'};{const v=tok.find(x=>/^V\d{1,2}$/.test(x)),i=v?+v.slice(1)-1:-1;novoDuelo(vt,k,i>=0&&i<14&&SLOTS[i][1]!==vt?i:-1)}return{ok:true,m:'Duelo lançado por '+TN[vt]+' ('+who+'). A luta já está na TV; marque o vencedor na aba Duelos.'}}
   if(tok.includes('ACUSA')){
     if(SLOTS[k][2]!=='i')return{ok:false,m:who+' não é Infiltrado; acusação não vale.'};
     if(S.accs.some(a=>a.k===k))return{ok:false,m:who+' já usou a acusação.'};
@@ -487,8 +497,8 @@ function pane(){
   if(tab==='due'){
     h=`<h3>d20 de desempate</h3><p class="note">Rola na TV. Marque quem tem vantagem: rola dois dados e fica com o maior.</p><div class="li"><span class="t">${S.roll?`Última: <b class="L">${Math.max(...S.roll.L)}</b> × <b class="S">${Math.max(...S.roll.S)}</b> · ${TN[S.roll.win]}`:'Nenhuma rolagem ainda'}</span><span class="bt"><button class="b s" data-av="L" aria-pressed="${S.adv.L}">${S.adv.L?'✓ ':''}Vantagem Lanternas</button><button class="b s" data-av="S" aria-pressed="${S.adv.S}">${S.adv.S?'✓ ':''}Vantagem Seita</button><button class="b s p" data-roll="1">Desempate: rolar d20</button></span></div>`;
     h+='<h3 style="margin-top:18px">Duelos</h3><p class="note">A luta aparece na TV assim que o duelo entra. Quem é desafiado escolhe o jogo. Vencedor +2, recusa dá +1 a quem desafiou. Você pode entrar em qualquer duelo como jogador neutro, sem mudar o placar.</p>';
-    h+=`<div class="li"><span class="t">Lançar duelo manualmente</span><span class="bt"><button class="b s" data-nd="L">Lanternas desafiam</button><button class="b s" data-nd="S">Seita desafia</button></span></div>`;
-    [...S.duels].reverse().forEach(d=>{const o=d.by==='L'?'S':'L';h+=`<div class="li"><span class="t"><b class="${d.by}">${TN[d.by]}</b> desafiou <b class="${o}">${TN[o]}</b>${d.res?` · <b>${d.res==='R'?'Recusado (+1 '+TN[d.by]+')':d.res==='N'?'Recusado com carta':'Venceu: '+TN[d.res]}</b>`:''}</span><span class="bt"><button class="b s" data-show="${d.id}">${S.arena===d.id&&S.tv==='duelo'?'✓ ':''}Mostrar na TV</button>${d.res?`<button class="b s" data-dr="${d.id}" data-v="">Reabrir</button>`:`<button class="b s" data-dr="${d.id}" data-v="L">Lanternas</button><button class="b s" data-dr="${d.id}" data-v="S">Seita</button><button class="b s" data-dr="${d.id}" data-v="R">Recusou</button><button class="b s" data-dr="${d.id}" data-v="N">Recusou com carta</button>`}</span></div>`});
+    h+=`<div class="li"><span class="t">Lançar duelo por aqui<br>${["L","S"].map(t=>`<select class="i" id="dq${t}" aria-label="${TN[t]}" style="margin-top:6px"><option value="-1">${TN[t]}: sortear</option>${SLOTS.map((x,i)=>i).filter(i=>i<S.n&&SLOTS[i][1]===t).map(i=>`<option value="${i}">${esc(nm(i))}</option>`).join("")}</select>`).join("")}</span><span class="bt"><button class="b s" data-nd="L">Lanternas desafiam</button><button class="b s" data-nd="S">Seita desafia</button></span></div>`;
+    [...S.duels].reverse().forEach(d=>{const o=d.by==='L'?'S':'L';h+=`<div class="li"><span class="t"><b class="${d.by}">${d.k>=0?esc(nm(d.k)):TN[d.by]}</b> desafiou <b class="${o}">${d.r>=0?esc(nm(d.r)):TN[o]}</b>${d.res?` · <b>${d.res==='R'?'Recusado (+1 '+TN[d.by]+')':d.res==='N'?'Recusado com carta':'Venceu: '+TN[d.res]}</b>`:''}</span><span class="bt"><button class="b s" data-show="${d.id}">${S.arena===d.id&&S.tv==='duelo'?'✓ ':''}Mostrar na TV</button>${d.res?`<button class="b s" data-dr="${d.id}" data-v="">Reabrir</button>`:`<button class="b s" data-dr="${d.id}" data-v="L">Lanternas</button><button class="b s" data-dr="${d.id}" data-v="S">Seita</button><button class="b s" data-dr="${d.id}" data-v="R">Recusou</button><button class="b s" data-dr="${d.id}" data-v="N">Recusou com carta</button>`}</span></div>`});
     h+='<h3 style="margin-top:18px">Acusações do Infiltrado</h3>';
     if(!S.accs.length)h+='<p class="muted">Nenhuma ainda.</p>';
     S.accs.forEach(a=>{const vk=SLOTS.findIndex((s,i)=>i<S.n&&s[2]==='v'&&s[1]===SLOTS[a.k][1]);h+=`<div class="li"><span class="t">${esc(nm(a.k))} acusou <b>${esc(a.sus)}</b>. Vidente real: ${vk>=0?esc(nm(vk)):'não há'}${a.res?` · <b>${a.res==='ok'?'Acertou +3':'Errou −2'}</b>`:''}</span><span class="bt">${a.res?`<button class="b s" data-ar="${a.id}" data-v="">Reabrir</button>`:`<button class="b s" data-ar="${a.id}" data-v="ok">Acertou</button><button class="b s" data-ar="${a.id}" data-v="no">Errou</button>`}</span></div>`});
@@ -515,9 +525,9 @@ $('pane').addEventListener('click',e=>{const d=e.target.dataset;
   if(d.av){S.adv[d.av]=!S.adv[d.av];save();return}
   if(d.hb){const k=+d.hb,t=SLOTS[k][1];if(CARDS[k].u==='pessoal')S.hint[t]=!S.hint[t];else if(S.habs.some(x=>x.k===k))S.habs=S.habs.filter(x=>x.k!==k);else{S.habs.push({id:Date.now(),k,c:null});if(k===4)S.adv.L=true}save();return}
   if(d.undo){S.log=S.log.filter(x=>String(x.id)!==d.undo);save()}
-  else if(d.nd){novoDuelo(d.nd,-1);save()}
-  else if(d.dr){find(S.duels,d.dr).res=d.v||null;if(S.tv==='duelo'||S.tv==='d20'){S.arena=+d.dr;S.tv='duelo'}save()}
-  else if(d.show){S.arena=+d.show;S.tv='duelo';save()}
+  else if(d.nd){{const a=+$('dqL').value,b=+$('dqS').value;d.nd==='L'?novoDuelo('L',a,b):novoDuelo('S',b,a);save()}}
+  else if(d.dr){const a0=score();find(S.duels,d.dr).res=d.v||null;const a1=score();if(S.plc)S.plc={L:S.plc.L+a1.L-a0.L,S:S.plc.S+a1.S-a0.S};if(d.v)S.avisos=S.avisos.filter(x=>x.tipo!=='duelo');if(S.tv==='duelo'||S.tv==='d20'){S.arena=+d.dr;S.tv='duelo'}save()}
+  else if(d.show){S.arena=+d.show;praDuelo('duelo');save()}
   else if(d.ar){find(S.accs,d.ar).res=d.v||null;save()}
   else if(d.hint){S.hint[d.hint]=!S.hint[d.hint];save()}
   else if(d.ch){S.ch=+d.ch;save()}
@@ -542,6 +552,21 @@ const IC={
 };
 const RULES=[['key','Seu papel','Digite o código do papel lacrado. Você recebe um time e um papel secreto.'],['mask','Nunca mostre a tela','Os times são públicos. Os papéis, não. Há um Infiltrado em cada time.'],['page','Capítulos','O Autor anuncia uma senha. Ela libera sua nova missão.'],['msg','Missão cumprida','Toque no botão e mande a mensagem ao Couto, sem mudar nada.'],['qr','Páginas perdidas','Achou um QR pela casa? Seita rasga, Lanternas guardam. Quem mandar primeiro leva +2.'],['duel','Duelos','Desafie o outro time. Quem é desafiado escolhe o jogo. Vitória vale +2.'],['card','Sua carta','Cada personagem tem uma habilidade. Quase todas valem uma vez só.'],['vote','O julgamento','No fim, cada time vota em quem acha que é o seu Infiltrado.']];
 const GW=['Escuridão','Ritual','Lanterna','Máscara','Lago','Manuscrito'];
+let vistos=null,fila=[],novT=0;
+const AO_VIVO=['intro','regras','elenco','c1','c2','c3','placar'];
+function tvX(){
+  const e=[...S.log.filter(x=>x.type!=='x'),...S.habs.map(h=>({id:h.id,type:'h'}))];
+  if(!vistos)vistos=new Set(e.map(x=>x.id));
+  else for(const x of e)if(!vistos.has(x.id)){vistos.add(x.id);const n=8-S.log.filter(y=>y.type==='a').length;
+    fila.push(x.type==='a'?['qr','Página encontrada',ART[x.a]+(n>1?`. Faltam ${n}.`:n?'. Falta só uma!':'. Era a última!')]:x.type==='h'?['card','Habilidade usada','Alguém virou o jogo.']:['msg','Missão cumprida','Alguém está um passo à frente.'])}
+  if(fila.length>5)fila=fila.slice(-5);
+  const s=$('strip'),cap=/^c\d$/.test(S.tv);s.hidden=!cap;
+  if(cap){const p=S.plc||{L:0,S:0},mi=S.log.filter(x=>x.type==='m'||x.type==='i').length,pg=S.log.filter(x=>x.type==='a').length;
+    s.innerHTML=`<div class="L"><b>${p.L}</b>Lanternas</div><div><b>${mi}</b>${mi===1?'missão':'missões'}</div><div><b>${pg}/8</b>páginas</div><div class="S"><b>${p.S}</b>Seita</div>`}
+  proxima();
+}
+function proxima(){const n=$('nov');if(novT||!fila.length||$('tvo').hidden||!AO_VIVO.includes(S.tv))return;const [i,a,b]=fila.shift();
+  n.innerHTML=`<svg viewBox="0 0 36 36">${IC[i]}</svg><div><b>${a}</b><span>${esc(b)}</span></div>`;n.hidden=true;void n.offsetWidth;n.hidden=false;novT=setTimeout(()=>{n.hidden=true;novT=setTimeout(()=>{novT=0;proxima()},400)},5000)}
 let lastTv=null,twT=null,seen=null;
 function d20R(s,R){
   s.innerHTML=`<div class="k">O destino decide</div><canvas class="dcv" id="dcv" role="img" aria-label="Rolagem do d20"></canvas><div class="dn"><div class="L">${TN.L}<small id="dL">${!R&&S.adv.L?'com vantagem':''}</small></div><div class="S">${TN.S}<small id="dS">${!R&&S.adv.S?'com vantagem':''}</small></div></div><div class="dr" id="dr">${R?'':'Clique para rolar'}</div>`;
@@ -549,7 +574,7 @@ function d20R(s,R){
     if(ev==='land'){const f=$('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');['L','S'].forEach(t=>{const v=R[t],b=Math.max(...v);$('d'+t).textContent=b===20?'Crítico!':b===1?'Falha crítica':v.length>1?`Vantagem: ${v.join(' e ')}`:'Tirou '+b})}
     else{rolling=false;$('dr').textContent=(R.win==='L'?'Lanternas vencem':'A Seita vence');$('dr').className='dr go '+R.win}});
 }
-let rolling=false,fightT=0,duKey=null;
+let rolling=false,fightT=0,duKey=null,volT=0;
 $('stage').addEventListener('click',e=>{if(S.tv==='d20'){if(!rolling)roll()}else if(e.target.closest('.tie')){S.tv='d20';save()}});
 const HIT={slash:'<svg viewBox="0 0 100 100"><path d="M4 90Q40 52 96 8Q58 60 4 90Z" fill="#fff"/><path d="M10 60Q44 40 80 6Q50 46 10 60ZM24 96Q60 72 94 34Q70 76 24 96Z" fill="#ffd98a"/></svg>',
  burst:'<svg viewBox="0 0 100 100"><path d="M50 2L59 32L84 12L70 40L98 46L71 56L88 84L60 70L52 98L43 70L14 86L30 58L2 50L31 41L14 14L41 31Z" fill="#d0142c"/><path d="M50 22L56 40L72 30L63 46L80 50L63 55L72 71L56 61L51 78L45 61L28 71L37 54L20 50L38 45L29 30L45 40Z" fill="#fff1c8"/></svg>'};
@@ -576,8 +601,9 @@ function duR(s){
   const d=find(S.duels,S.arena)||S.duels[S.duels.length-1];
   if(!d){s.innerHTML=`<div class="k">Nenhum duelo ainda</div>${gl('Duelo')}<div class="tw" id="tw"></div>`;$('tw').textContent='Quando um time desafiar o outro, a luta aparece aqui.';return}
   const f=d.f||{L:0,S:1},w=d.res==='L'||d.res==='S'?d.res:null,o=d.by==='L'?'S':'L',fim=d.res==='R'||d.res==='N';
-  const t=w?(w==='L'?'Lanternas vencem':'A Seita vence'):fim?'Duelo recusado':'Duelo';
-  s.innerHTML=`<div class="k">${w?'+2 pontos':TN[d.by]+(d.by==='L'?' desafiam ':' desafia ')+TN[o]}</div>${gl(t)}<div class="ar" id="ar">${w||fim?'':'<div class="vsx">VS</div>'}${['L','S'].map(x=>`<div class="fg ${x} ${w?(w===x?'win':'lose'):''}" id="f${x}"><div class="bd">${cardFront(f[x],false)}</div></div>`).join('')}</div>${w||fim?'':'<button class="tie" type="button">Desempate no d20</button>'}`;
+  const quem=x=>{const i=x===d.by?d.k:d.r;return i>=0?nm(i):''};clearTimeout(volT);if((w||fim)&&S.volta)volT=setTimeout(()=>{if(S.tv==='duelo'&&S.arena===d.id&&S.volta){S.tv=S.volta;S.volta=null;save()}},9000);
+  const t=w?(quem(w)?quem(w)+' vence':w==='L'?'Lanternas vencem':'A Seita vence'):fim?'Duelo recusado':'Duelo';
+  s.innerHTML=`<div class="k">${w?'+2 para '+(w==='L'?'as Lanternas':'a Seita'):quem(d.by)&&quem(o)?esc(quem(d.by))+' desafia '+esc(quem(o)):TN[d.by]+(d.by==='L'?' desafiam ':' desafia ')+TN[o]}</div>${gl(t)}<div class="ar" id="ar">${w||fim?'':'<div class="vsx">VS</div>'}${['L','S'].map(x=>`<div class="fg ${x} ${w?(w===x?'win':'lose'):''}" id="f${x}"><div class="bd">${cardFront(f[x],false)}</div>${quem(x)?`<div class="fgn">${esc(quem(x))}</div>`:''}</div>`).join('')}</div>${w||fim?'':'<button class="tie" type="button">Desempate no d20</button>'}`;
   if(!w&&!fim)fight();
 }
 function typeOut(el,txt){clearInterval(twT);if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=txt;return}let i=0;el.textContent='';twT=setInterval(()=>{el.textContent=txt.slice(0,++i);if(i>=txt.length)clearInterval(twT)},38)}
@@ -585,7 +611,8 @@ const gl=(t,cls='')=>`<span class="gl ${cls}" data-t="${esc(t)}">${esc(t)}</span
 function teams(p){const lead=p.L===p.S?'':(p.L>p.S?'L':'S');return `<div class="tsc">${['L','S'].map((t,ix)=>`${ix?'<div class="vs">VS</div>':''}<div class="tm ${t} ${lead===t?'lead':''}"><svg viewBox="0 0 36 36">${IC[t==='L'?'lantern':'smask']}</svg><div class="n">${TN[t]}</div><div class="v">${p[t]}</div></div>`).join('')}</div>`}
 function tvR(){
   const s=$('stage'),v=S.tv,p=v==='placar'?(S.plc||score()):score(),changed=v!==lastTv;s.className='st'+(v==='duelo'?' du':'')+(v==='elenco'?' cs':'')+(v==='d20'?' dd':'')+(v==='regras'?' rg':'')+(v==='rev'?' rv2':'');
-  if(v!=='duelo'){clearInterval(fightT);duKey=null}
+  tvX();
+  if(v!=='duelo'){clearInterval(fightT);clearTimeout(volT);duKey=null}
   else{D20.stop();rolling=false;const d=find(S.duels,S.arena)||S.duels[S.duels.length-1],ky=d?d.id+'|'+d.res:'-';if(changed||ky!==duKey){lastTv=v;duKey=ky;const f=$('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');duR(s)}ctlR();return}
   if(v!=='d20'){D20.stop();rolling=false}
   else{const nova=S.roll&&S.roll.id!==seen;if(nova||changed){lastTv=v;seen=S.roll?S.roll.id:null;rolling=!!nova;d20R(s,nova?S.roll:null)}ctlR();return}
@@ -605,8 +632,8 @@ function ctlR(){$('ctl').innerHTML=TVS.map(([id,n])=>`<button class="b s" data-t
 $('ghosts').innerHTML=GW.map((w,i)=>`<div class="ghost" style="top:${8+i*14}%;left:${(i*37)%60-10}%;animation-delay:${i*1.5}s">${w}</div>`).join('');
 let idleT;const wake=()=>{$('tvo').classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>$('tvo').classList.add('idle'),3000)};
 $('tvo').addEventListener('pointermove',wake);$('tvo').addEventListener('pointerdown',wake);
-$('tv').addEventListener('click',()=>{$('tvo').hidden=false;lastTv=null;seen=S.roll?S.roll.id:null;tvR();wake();try{document.documentElement.requestFullscreen?.().catch(()=>{})}catch(e){}});
-$('ctl').addEventListener('click',e=>{const t=e.target.dataset.tv;if(!t)return;if(t==='x'){$('tvo').hidden=true;D20.stop();clearInterval(fightT);duKey=null;try{document.exitFullscreen?.().catch(()=>{})}catch(x){}return}if(t==='placar')S.plc=score();S.tv=t;save()});
+$('tv').addEventListener('click',()=>{$('tvo').hidden=false;lastTv=null;seen=S.roll?S.roll.id:null;vistos=null;tvR();wake();try{document.documentElement.requestFullscreen?.().catch(()=>{})}catch(e){}});
+$('ctl').addEventListener('click',e=>{const t=e.target.dataset.tv;if(!t)return;if(t==='x'){$('tvo').hidden=true;D20.stop();clearInterval(fightT);duKey=null;try{document.exitFullscreen?.().catch(()=>{})}catch(x){}return}trocaTv(t)});
 
 $('rstTop').addEventListener('click',()=>{$('rstc').innerHTML=' <button class="b s p" id="rstY">Confirmar: apagar tudo</button> <button class="b s" id="rstN">Cancelar</button>'});
 $('rstc').addEventListener('click',e=>{if(e.target.id==='rstY'){S=blank();$('rstc').innerHTML='';$('res').textContent='Jogo zerado.';$('res').className='res ok';save()}if(e.target.id==='rstN')$('rstc').innerHTML=''});
