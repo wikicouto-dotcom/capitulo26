@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Painel do Autor</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icone-192.png"><link rel="icon" href="icone-192.png"><meta name="theme-color" content="#050505"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Painel do Autor">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Special+Elite&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -63,7 +64,7 @@ input.i,select.i,textarea.i{width:100%;min-height:44px;padding:8px 12px;backgrou
   <div class="sala" id="sala" hidden>Sala de TESTE. Nada daqui aparece no jogo da festa.</div>
   <div class="off" id="off" hidden>Sem conexão com o servidor. Pode continuar: salvo aqui e envio quando voltar.</div>
   <section class="board" id="board"></section>
-  <button class="b s" id="avb" type="button" style="margin:0 0 12px">Ligar som e vibração neste celular</button>
+  <button class="b s" id="avb" type="button" style="margin:0 0 12px">Ligar som e vibração neste celular</button> <button class="b s" id="insP" type="button" hidden>Instalar painel</button>
   <div id="avs" aria-live="polite"></div>
   <div class="tvc"><b>Mostrar na TV</b><div id="rvb"></div><div id="tvb"></div></div>
 
@@ -435,6 +436,7 @@ const avB=()=>{$('avb').textContent=avOn?'Som e vibração: ligados':'Ligar som 
 $('avb').onclick=()=>{avOn=!avOn;avB();if(avOn){chama();acesa()}else if(trava){trava.release().catch(()=>{});trava=null}};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(avOn||!$('tvo').hidden))acesa()});
 $('tv').addEventListener('click',acesa);
+let insE=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();insE=e;$('insP').hidden=false});addEventListener('appinstalled',()=>{$('insP').hidden=true});$('insP').onclick=async()=>{if(!insE)return;insE.prompt();try{await insE.userChoice}catch(e){}insE=null;$('insP').hidden=true};
 let avH='';function avR(){const h=S.avisos.map(a=>`<div class="av"><span>${AV[a.tipo]?AV[a.tipo](a.k,a):''}</span>${respR(a)}${a.tipo==='hab'||a.tipo==='pal'?'':'<button class="b s" data-irdue>Abrir Duelos</button>'}${a.tipo==='pal'?'':`<button class="b s" data-av0="${a.id}">Feito</button>`}</div>`).join('');
   soaAv();if(h===avH)return;avH=h;const v={},f=document.activeElement,q=f&&f.dataset?f.dataset.ri:0;document.querySelectorAll('[data-ri]').forEach(x=>{v[x.dataset.ri]=x.value});$('avs').innerHTML=h;
   document.querySelectorAll('[data-ri]').forEach(x=>{x.value=v[x.dataset.ri]||'';if(q===x.dataset.ri)x.focus()})}
