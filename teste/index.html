@@ -174,7 +174,7 @@ body[data-cap="3"]::before{opacity:1;background:linear-gradient(#0000 25%,#04384
     <div class="k">O manuscrito foi aberto</div>
     <h1><span class="gl" data-t="O Manuscrito">O Manuscrito</span><span class="red">escolheu você</span></h1>
     <p>Digite o código do papel lacrado que o Autor te entregou. Não mostre a ninguém.</p>
-    <form id="gf"><input class="f" id="gname" maxlength="20" autocomplete="given-name" placeholder="Seu primeiro nome" aria-label="Seu primeiro nome"><input class="f" id="code" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="AB12" aria-label="Seu código"><p class="err" id="gerr"></p><button class="btn" type="submit">Abrir minha página</button></form>
+    <form id="gf"><input class="f" id="gname" maxlength="20" autocomplete="given-name" placeholder="Seu primeiro nome" aria-label="Seu primeiro nome" required><input class="f" id="code" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="AB12" aria-label="Seu código"><p class="err" id="gerr"></p><button class="btn" type="submit">Abrir minha página</button></form>
   </section>
 
 <style>
@@ -350,8 +350,8 @@ const CARDS=[
 {n:'O Escritor Fantasma',r:'J',q:'Eu escrevi o seu final.',h:'Palavra proibida',d:'Escolha uma palavra. Por 10 minutos, marque no celular quem do outro time a disser: +1 cada vez (máximo 3).'},
 {n:'O Vigia do Farol',r:'10',q:'Nada passa pela minha luz.',h:'Luz forte',d:'A próxima página que você achar vale +3 em vez de +2.'},
 {n:'A Sonâmbula',r:'10',q:'Eu vi isso num sonho.',h:'Sussurro',d:'Diga ao Autor quem você acha que é o Infiltrado do seu time. Ele responde "quente" ou "frio".'},
-{n:'O Pianista',r:'9',q:'Eu ouço o que ninguém toca.',h:'Intuição',d:'Peça ao Autor, pessoalmente, uma pista sobre o Infiltrado do seu time.',u:'pessoal'},
-{n:'A Perfumista',r:'9',q:'Todo segredo deixa um rastro.',h:'Intuição',d:'Peça ao Autor, pessoalmente, uma pista sobre o Infiltrado do seu time.',u:'pessoal'},
+{n:'O Pianista',r:'9',q:'Eu ouço o que ninguém toca.',h:'Intuição',d:'Peça ao Autor uma pista sobre o Infiltrado do seu time.'},
+{n:'A Perfumista',r:'9',q:'Todo segredo deixa um rastro.',h:'Intuição',d:'Peça ao Autor uma pista sobre o Infiltrado do seu time.'},
 {n:'O Mentiroso',r:'8',q:'Pode confiar em mim.',h:'Pernas curtas',d:'Qualquer habilidade usada sobre você funciona ao contrário.',u:'passiva'},
 {n:'A Mecânica',r:'8',q:'Deixa que eu conserto.',h:'Pane',d:'Você escolhe o jogo de um duelo, mesmo que seu time tenha desafiado.'}];
 const SUIT={L:'<svg viewBox="0 0 36 36"><path d="M13 3h10v4h-10zM10 8h16v5l4 5v15H6V18l4-5z" fill="currentColor"/><path d="M18 15c5 6 5 9 0 14-5-5-5-8 0-14z" fill="#efe4c8"/></svg>',S:'<svg viewBox="0 0 36 36"><path d="M3 8q15-8 30 0v10q0 13-15 16Q3 31 3 18z" fill="currentColor"/><path d="M8 17q4-4 8 0-4 3-8 0zM20 17q4-4 8 0-4 3-8 0zM12 25q6 4 12 0" fill="#efe4c8"/></svg>'};
@@ -436,7 +436,7 @@ function open(k){
   $('tm').textContent='Seu time';$('tname').textContent=T.n;$('who').textContent='Papel nº '+(k+1)+' · código '+code;
   const R=TEAM[realT(k)];
   if(r==='m'){$('role').textContent='Membro';$('rdesc').textContent='Cumpra suas missões e ajude seu time a vencer. Desconfie de todos: há um Infiltrado entre vocês.';$('fala').innerHTML='';$('fala').append(Object.assign(document.createElement('b'),{textContent:'Sinal do Vidente do seu time'}),T.f);$('fala').hidden=false}
-  if(r==='v'){$('role').textContent='Vidente';$('rdesc').textContent='Uma vez na festa, procure o Couto pessoalmente e peça uma pista sobre o Infiltrado. Ele pode responder aqui no jogo. Para se revelar ao time, solte a fala abaixo numa conversa. Cuidado: o Infiltrado pode te caçar.';$('fala').innerHTML='';$('fala').append(Object.assign(document.createElement('b'),{textContent:'Sua fala secreta'}),T.f);$('fala').hidden=false}
+  if(r==='v'){$('role').textContent='Vidente';$('rdesc').textContent='Uma vez na festa, use a sua carta para pedir ao Couto uma pista sobre o Infiltrado. A resposta chega aqui no jogo. Para se revelar ao time, solte a fala abaixo numa conversa. Cuidado: o Infiltrado pode te caçar.';$('fala').innerHTML='';$('fala').append(Object.assign(document.createElement('b'),{textContent:'Sua fala secreta'}),T.f);$('fala').hidden=false}
   if(r==='i'){$('role').textContent='Infiltrado';$('rdesc').textContent='Você finge ser de '+T.n+', mas pertence a '+R.n+'. Seus pontos vão para '+R.n+'. Mostre só a missão de fachada; a verdadeira é segredo. Você não conhece a fala do Vidente. Toque na carta para fechar: fechada, sua tela parece a de um membro comum.';$('fala').hidden=true}
   sec.classList.remove('open');$('tapme').hidden=false;$('cbk').innerHTML=cardBack(t);$('cft').innerHTML=cardFront(k);tabC=Math.max(0,Math.min(2,unlocked()-1));$('acz').hidden=true;$('accn').value=st.get(my('acc'))||'';$('accn').readOnly=!!st.get(my('acc'));$('acc').textContent=st.get(my('acc'))?'Reenviar minha acusação':'Acusar o Vidente';
   $('duelo').href=wa(`#${code} #DUELO\n${T.n} desafia o time adversário para um duelo!`);
@@ -475,7 +475,7 @@ $('recB').onclick=()=>{if(!recA)return;if($('recT').hidden){$('recT').textConten
   $('recO').hidden=true;$('recT').textContent='';recA=null;avisa()};
 const txM=m=>m.t+(m.mi>=0?' '+M[m.mi]:'');
 function recsR(){const b=$('recs');b.textContent='';if(K<0||K!==eraK)return;const li=lidas();recL.filter(m=>m.l||li.includes(m.id)).forEach(m=>{const d=document.createElement('div');d.className='rcb';d.textContent=txM(m);d.prepend(Object.assign(document.createElement('small'),{textContent:m.h}));b.append(d)});
-  if([0,2,9].includes(K)&&st.get(my('hab'))&&!recL.some(m=>m.h===CARDS[K].h)){const d=document.createElement('p');d.className='mini';d.textContent='A resposta do Autor vai aparecer aqui no jogo.';b.append(d)}}
+  if([0,2,9,10,11].includes(K)&&st.get(my('hab'))&&!recL.some(m=>m.h===CARDS[K].h)){const d=document.createElement('p');d.className='mini';d.textContent='A resposta do Autor vai aparecer aqui no jogo.';b.append(d)}}
 $('out').addEventListener('click',()=>{['votO','recO','vbar'].forEach(i=>{$(i).hidden=true});eraK=-1;recL=[]});
 setInterval(()=>{if(!document.hidden)urna()},8000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)urna()});
@@ -540,8 +540,8 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)re
 $('chv').addEventListener('click',e=>{if(e.target.closest('[data-rev]')){tog();return}const a=e.target.closest('a[data-k]');if(!a)return;st.set(my(a.dataset.k),'1');setTimeout(()=>{chap();habR()},400)});
 const tog=()=>{const o=sec.classList.toggle('open');$('tapme').hidden=o;if(SLOTS[K][2]==='i'){$('acz').hidden=!o;chap()}};sec.addEventListener('click',tog);sec.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog()}});
 
-$('gf').addEventListener('submit',e=>{e.preventDefault();const k=find($('code').value);if(k<0){$('gerr').textContent='Código não encontrado. Confira o papel.';return}st.set('nome',$('gname').value.trim());st.set('code',SLOTS[k][0]);route()});
-$('out').addEventListener('click',()=>{st.set('code','');K=-1;$('out').hidden=true;$('code').value='';route(true)});
+$('gf').addEventListener('submit',e=>{e.preventDefault();const k=find($('code').value);if(k<0){$('gerr').textContent='Código não encontrado. Confira o papel.';return}entrar(k,$('gname').value.trim(),$('gerr'),e.target.querySelector('[type=submit]'))});
+$('out').addEventListener('click',()=>{devolve();st.set('code','');K=-1;$('out').hidden=true;$('code').value='';route(true)});
 
 function showArt(a){
   const i=ART.findIndex(x=>x[0]===a);if(i<0)return false;
@@ -557,7 +557,7 @@ function showArt(a){
   $('asend').hidden=false;$('asend').href=wa(`#${SLOTS[k][0]} #A${i+1}\nEncontrei: ${ART[i][1]}`);
   return true;
 }
-$('af').addEventListener('submit',e=>{e.preventDefault();const k=find($('acode').value);if(k<0){$('aerr').textContent='Código não encontrado. Confira o papel.';return}$('aerr').textContent='';st.set('code',SLOTS[k][0]);route()});
+$('af').addEventListener('submit',e=>{e.preventDefault();const k=find($('acode').value);if(k<0){$('aerr').textContent='Código não encontrado. Confira o papel.';return}entrar(k,'',$('aerr'),e.target.querySelector('[type=submit]'))});
 $('aback').addEventListener('click',()=>{history.replaceState(null,'',location.pathname+location.search);route(true)});
 
 const OPEN_AT=new Date('2026-12-26T17:00:00-03:00').getTime();
@@ -565,7 +565,7 @@ if(Date.now()>=OPEN_AT&&st.get('teste')==='1')st.clear();
 function isOpen(){return true}
 function bar(){$('tbar').hidden=false}
 let taps=0,tapT;$('lkT').addEventListener('click',()=>{clearTimeout(tapT);tapT=setTimeout(()=>{taps=0},1500);if(++taps>=7){taps=0;st.set('teste','1');route()}});
-$('tclr').addEventListener('click',()=>{st.clear();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}K=-1;$('out').hidden=true;$('code').value='';route(true)});
+$('tclr').addEventListener('click',()=>{devolve();st.clear();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}K=-1;$('out').hidden=true;$('code').value='';route(true)});
 function flash(){const f=$('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
 let cdT=null,typed=false;
 function showLock(){
@@ -594,14 +594,22 @@ $('pgF').addEventListener('submit',e=>{e.preventDefault();const a=ART.find(x=>no
 let toT;const toast=(t,c)=>{const x=$('toast');x.hidden=true;void x.offsetWidth;x.textContent=t;x.className='toast '+(c||'');x.hidden=false;clearTimeout(toT);if(c!=='ir')toT=setTimeout(()=>{x.hidden=true},5000)};
 const folha=(h,p,t)=>{$('toast').hidden=true;$('shH').textContent=h;$('shP').textContent=p;$('shT').value=t;$('shW').href=wa(t);$('shC').textContent='Copiar mensagem';$('sheet').hidden=false};
 const posta=(rota,o)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),7000);return fetch(API+rota+'?sala='+SALA,{method:'POST',body:JSON.stringify(o),signal:c.signal}).then(r=>{if(!r.ok)throw 0;return r.json()}).finally(()=>clearTimeout(t))};
-function oi(){posta('/oi',{codigo:SLOTS[K][0],nome:st.get('nome')||'',cap:unlocked()}).catch(()=>{})}
-const DIZ={missao:'Missão registrada!',pagina:'Página registrada! Você chegou primeiro.',hab:'Habilidade usada. O Autor já sabe.',acusa:'Acusação enviada. Aguarde o Autor.',duelo:'Duelo lançado! Olhe para a TV.',repetida:'Isso já estava registrado.',pega:'Tarde demais: outra pessoa já reivindicou esta página.',duelo_aberto:'Já tem um duelo rolando. Espere ele terminar.',palavra:'Marcado! O Autor vai conferir.',pal_fim:'O tempo da palavra acabou.',pal_max:'Você já marcou 3 vezes.',sem_cap:'Essa pessoa ainda não liberou um capítulo.'};
+const ap=()=>{let a=st.get('ap');if(!a){a=Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,'0')).join('');st.set('ap',a)}return a};
+const capDe=k=>+(st.get(SLOTS[k][0]+'_ch')||0);
+function oi(){const k=K;posta('/oi',{codigo:SLOTS[k][0],nome:st.get('nome')||'',cap:unlocked(),ap:ap()}).then(r=>{if(r&&r.ocupado&&K===k){sairDaqui();$('gerr').textContent=`Este código está com ${r.ocupado}. Confira o seu papel ou fale com o Couto.`}}).catch(()=>{})}
+function sairDaqui(){st.set('code','');K=-1;$('out').hidden=true;['votO','recO','vbar'].forEach(i=>{$(i).hidden=true});route(true)}
+const devolve=()=>{const k=kk();if(k>=0)posta('/sair',{codigo:SLOTS[k][0],ap:ap()}).catch(()=>{})};
+async function entrar(k,nome,er,bt){const code=SLOTS[k][0],pede=(n,eu)=>posta('/oi',{codigo:code,nome:n,cap:capDe(k),ap:ap(),eu});er.textContent='';bt.disabled=true;let r=null;try{r=await pede(nome,0)}catch(e){}bt.disabled=false;
+  const abre=()=>{if(nome)st.set('nome',nome);st.set('code',code);route()};if(!r||!r.ocupado){abre();return}
+  if(nome&&!r.mesmo){er.textContent=`Este código já está com ${r.ocupado}. Confira o seu papel ou fale com o Couto.`;return}
+  er.textContent=`Este código já está em uso por ${r.ocupado} em outro celular. É você? `;const b=document.createElement('button');b.type='button';b.className='btn ghost';b.style.marginTop='10px';b.textContent='Sim, continuar aqui';b.onclick=async()=>{b.disabled=true;let x=null;try{x=await pede(r.ocupado,1)}catch(e){}if(x&&x.ok){nome=nome||r.ocupado;er.textContent='';abre()}else b.disabled=false};er.append(b)}
+const DIZ={missao:'Missão registrada!',pagina:'Página registrada! Você chegou primeiro.',hab:'Habilidade usada. O Autor já sabe.',acusa:'Acusação enviada. Aguarde o Autor.',duelo:'Duelo lançado! Olhe para a TV.',repetida:'Isso já estava registrado.',pega:'Tarde demais: outra pessoa já reivindicou esta página.',duelo_aberto:'Já tem um duelo rolando. Espere ele terminar.',palavra:'Marcado! O Autor vai conferir.',pal_fim:'O tempo da palavra acabou.',pal_max:'Você já marcou 3 vezes.',sem_cap:'Essa pessoa ainda não liberou um capítulo.',sem_duelo:'Só dá para usar quando o outro time desafiar o seu.'};
 const indo=new Set();
 document.addEventListener('click',async e=>{const a=e.target.closest('a[href^="https://wa.me/"]');if(!a||e.defaultPrevented||'wa' in a.dataset)return;e.preventDefault();
   const t=decodeURIComponent(a.href.split('text=')[1]);if(indo.has(t))return;indo.add(t);toast('Enviando ao Autor...','ir');let r=null;
   for(let i=0;i<2&&!r;i++)try{r=await posta('/enviar',{texto:t})}catch(x){}
   indo.delete(t);
-  if(r&&DIZ[r.cod]){if('hab' in a.dataset||r.cod==='palavra')urna();if(r.cod==='sem_cap')setTimeout(()=>{st.set(my('hab'),'');habR();recsR()},900);toast(DIZ[r.cod],r.ok?'':'no');if(r.cod==='hab'&&K>=0&&CARDS[K].u==='foto')setTimeout(()=>folha('Agora mande a foto','Abra o WhatsApp e envie a foto da pessoa ao Couto. A resposta chega aqui no jogo.','#'+SLOTS[K][0]+' Foto para a Revelação'),1200)}
+  if(r&&DIZ[r.cod]){if('hab' in a.dataset||r.cod==='palavra')urna();if(r.cod==='sem_cap'||r.cod==='sem_duelo')setTimeout(()=>{st.set(my('hab'),'');habR();recsR()},900);toast(DIZ[r.cod],r.ok?'':'no');if(r.cod==='hab'&&K>=0&&CARDS[K].u==='foto')setTimeout(()=>folha('Agora mande a foto','Abra o WhatsApp e envie a foto da pessoa ao Couto. A resposta chega aqui no jogo.','#'+SLOTS[K][0]+' Foto para a Revelação'),1200)}
   else folha('Não consegui avisar o Autor','A internet pode ter caído. Mande pelo WhatsApp, funciona igual.',t)});
 $('shC').addEventListener('click',async()=>{const t=$('shT');let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){t.focus();t.select();t.setSelectionRange(0,999);try{ok=document.execCommand('copy')}catch(x){}}$('shC').textContent=ok?'Copiada! Cole no WhatsApp':'Segure o texto acima para copiar'});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)$('sheet').hidden=true});

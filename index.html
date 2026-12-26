@@ -110,7 +110,33 @@ input.f{width:100%;min-height:54px;padding:10px 14px;background:#0a0a0a;color:va
 .pgf .btn{margin-top:4px}
 </style>
 <div class="fbar" id="fbar" hidden>Você abriu o arquivo, não o link. Aqui o WhatsApp e os QR codes podem não funcionar. Peça o link ao Couto e abra no navegador.</div>
-<div class="sheet" id="sheet" role="dialog" aria-label="Enviar mensagem ao Autor" hidden><div class="in"><b>O WhatsApp não abriu?</b>Copie a mensagem e cole na conversa com o Couto.<textarea id="shT" readonly aria-label="Mensagem para o Autor"></textarea><button class="btn" id="shC" type="button">Copiar mensagem</button><button class="btn ghost" id="shX" type="button">Já enviei</button></div></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="Enviar mensagem ao Autor" hidden><div class="in"><b id="shH"></b><span id="shP"></span><textarea id="shT" readonly aria-label="Mensagem para o Autor"></textarea><a class="btn" id="shW" data-wa href="#">Abrir WhatsApp</a><button class="btn ghost" id="shC" type="button">Copiar mensagem</button><button class="btn ghost" id="shX" type="button">Já enviei</button></div></div>
+<style>
+.toast{position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:29;max-width:528px;margin:0 auto;padding:16px 18px;background:#141312;border:1px solid #ffffff30;border-left:5px solid #7fd36a;font:600 16px/1.4 Inter,sans-serif;box-shadow:0 10px 40px #000;animation:upp .35s ease-out both}
+.toast[hidden]{display:none}.toast.no{border-left-color:var(--red)}.toast.ir{border-left-color:var(--amb)}
+#gname{text-transform:none;letter-spacing:0;font-size:18px;margin-bottom:10px}
+</style>
+<style>
+.palx{font:400 40px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;color:#ff3a52;overflow-wrap:anywhere}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.5s}
+body[data-cap="2"]::before{opacity:1;background:radial-gradient(ellipse 120% 60% at 50% 106%,#a0061c99,#3a020c55 50%,#0000 78%);animation:pls 3.2s ease-in-out infinite}
+body[data-cap="3"]::before{opacity:1;background:linear-gradient(#0000 25%,#04384fa0 80%,#0a6a86a0);animation:pls 6s ease-in-out infinite}@keyframes pls{50%{opacity:.6}}
+.cine[data-c="1"]{background:radial-gradient(ellipse at 50% 70%,#a0061c,#2a0209 55%,#000)}.cine[data-c="1"] .ck{color:#ffb3bd}
+.cine[data-c="2"]{background:linear-gradient(#010a10,#043044 55%,#0a6a86)}.cine[data-c="2"] .ck{color:#9fe8ff}.cine[data-c="2"]::before{background:#7fe0ff;box-shadow:0 0 40px 8px #1f9cc0}
+.cine[data-c="2"]::after{content:"";position:absolute;left:-50%;width:200%;height:120%;top:100%;border-radius:42%;background:#021a26e6;animation:enche 2.6s ease-in both}@keyframes enche{to{top:58%;transform:rotate(8deg)}}.cine .ck,.cine .cw{position:relative;z-index:2}
+.vbar{position:sticky;top:0;z-index:10;display:block;width:100%;min-height:58px;padding:10px 16px;border:0;background:var(--red);color:#fff;font:400 24px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;cursor:pointer;animation:vp 1.6s ease-in-out infinite}
+.vbar small{display:block;font:600 14px Inter,sans-serif;text-transform:none;margin-top:3px}.vbar.ok{background:#1d3a18;animation:none}
+@keyframes vp{50%{background:#ff2a45}}
+.full{position:fixed;inset:0;z-index:28;background:radial-gradient(ellipse at 50% 0,#3a0810,#050505 62%);overflow:auto;padding:calc(28px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));animation:in .5s both}
+.full .in{max-width:520px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.full h2{font-size:clamp(46px,15vw,72px);margin:4px 0 12px}.full p{font:600 17px/1.45 Inter,sans-serif;margin:0 0 18px}.full .btn{margin-top:10px;min-height:56px;font-size:18px}
+.full.msg{background:radial-gradient(ellipse at 50% 0,#4a2f08,#050505 62%)}.full.msg .k{color:var(--amb)}.full .carta{background:#efe4c8;color:#17110d;padding:24px 20px;font:22px/1.45 "Special Elite",monospace;margin:4px 0 14px;overflow-wrap:anywhere}
+.rcb{border-left:3px solid var(--amb);padding:8px 12px;margin-top:12px;background:#1c1406;font:600 16px/1.4 Inter,sans-serif;overflow-wrap:anywhere}.rcb small{display:block;color:var(--dim);font-weight:400}
+</style>
+<button class="vbar" id="vbar" type="button" hidden></button>
+<div class="full" id="votO" role="dialog" aria-label="Votação final" hidden><div class="in"><div class="k">Votação final</div><h2>Quem é o Infiltrado?</h2><p id="votP"></p><div id="votL"></div><button class="btn ghost" id="votX" type="button">Decidir depois</button></div></div>
+<div class="full msg" id="recO" role="dialog" aria-label="Mensagem do Autor" hidden><div class="in"><div class="k">Só para você</div><h2>O Autor respondeu</h2><p id="recP">Cubra a tela antes de abrir.</p><div class="carta" id="recT" hidden></div><button class="btn" id="recB" type="button">Ler agora</button></div></div>
+<div class="toast" id="toast" role="status" hidden></div>
 <div class="tbar" id="tbar" hidden><span>Modo teste</span><button id="tclr" type="button">Limpar e sair</button></div>
 <div class="cine" id="cine" hidden><div class="ck" id="cineK"></div><div class="cw"><span class="gl ct" id="cineT" data-t=""></span></div></div>
 <div class="wrap">
@@ -148,7 +174,7 @@ input.f{width:100%;min-height:54px;padding:10px 14px;background:#0a0a0a;color:va
     <div class="k">O manuscrito foi aberto</div>
     <h1><span class="gl" data-t="O Manuscrito">O Manuscrito</span><span class="red">escolheu você</span></h1>
     <p>Digite o código do papel lacrado que o Autor te entregou. Não mostre a ninguém.</p>
-    <form id="gf"><input class="f" id="code" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="AB12" aria-label="Seu código"><p class="err" id="gerr"></p><button class="btn" type="submit">Abrir minha página</button></form>
+    <form id="gf"><input class="f" id="gname" maxlength="20" autocomplete="given-name" placeholder="Seu primeiro nome" aria-label="Seu primeiro nome" required><input class="f" id="code" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="AB12" aria-label="Seu código"><p class="err" id="gerr"></p><button class="btn" type="submit">Abrir minha página</button></form>
   </section>
 
 <style>
@@ -208,7 +234,7 @@ input.f{width:100%;min-height:54px;padding:10px 14px;background:#0a0a0a;color:va
         <div class="role" id="role"></div>
         <p id="rdesc"></p>
         <div class="fala" id="fala"></div>
-        <div id="hab"></div>
+        <div id="hab"></div><div id="pal"></div><div id="recs"></div>
       </div>
     </section>
 
@@ -244,7 +270,8 @@ details li{margin:6px 0}
     <section class="acts">
       <h3>Ações do time</h3>
       <p class="muted">Seu time pode lançar um duelo por capítulo. Quem é desafiado escolhe o jogo; o vencedor leva +2.</p>
-      <a class="btn ghost" id="duelo" href="#">Desafiar o time adversário</a>
+      <a class="btn ghost" id="duelo" href="#">Desafiar alguém do outro time</a>
+      <div id="riv" hidden><p class="mini" id="rivp"></p><div id="rivl"></div></div>
       <div id="acz" hidden>
         <p class="mini">Só uma acusação na festa toda. Acertou o Vidente do time em que você está infiltrado: +3. Errou: −2.</p>
         <input class="f" id="accn" maxlength="30" placeholder="Nome de quem é o Vidente" style="text-transform:none;letter-spacing:0;font-weight:400;font-size:16px;margin-top:8px;text-align:left" aria-label="Nome do suspeito de ser o Vidente">
@@ -263,12 +290,12 @@ details li{margin:6px 0}
       <ol>
         <li>Você tem um time e um papel secreto. Os times são públicos; os papéis, não.</li>
         <li>A cada capítulo o Autor anuncia uma senha. Ela libera sua missão nova. Cada missão vale até a revelação.</li>
-        <li>Cumpriu? Toque no botão e mande a mensagem para o Couto sem mudar nada.</li>
+        <li>Cumpriu? Toque no botão e pronto: o Couto recebe na hora.</li>
         <li>Pode contar sua missão para o time, mas nunca mostre a tela.</li>
         <li>Ninguém pode perguntar a fala secreta a outra pessoa.</li>
         <li>Sua carta tem um personagem e uma habilidade, que quase sempre vale uma vez só. Interprete se quiser.</li>
         <li>Achou uma página do manuscrito com QR code? Escaneie. Seita rasga, Lanternas guardam. Quem mandar primeiro leva +2.</li>
-        <li>No fim, cada time vota em quem é o Infiltrado do próprio time.</li>
+        <li>No fim, cada um vota aqui pelo celular em quem é o Infiltrado do próprio time.</li>
       </ol>
     </details>
   </main>
@@ -314,17 +341,17 @@ details li{margin:6px 0}
 {
 const CARDS=[
 {n:'A Fotógrafa',r:'A',q:'A câmera não mente.',h:'Revelação',d:'Tire uma foto de alguém do seu time e mande ao Autor. Ele diz se a pessoa é mesmo do time.',u:'foto'},
-{n:'O Detetive Cansado',r:'A',q:'Já vi esse caso antes.',h:'Interrogatório',d:'Escolha uma pessoa. Ela tem que te contar a missão dela neste capítulo.'},
+{n:'O Detetive Cansado',r:'A',q:'Já vi esse caso antes.',h:'Interrogatório',d:'Investigue uma pessoa em segredo. Você descobre a missão dela, e ela fica sabendo que alguém a investigou.'},
 {n:'A Bibliotecária',r:'K',q:'Toda página tem um lugar.',h:'Página perdida',d:'O Autor te diz em qual cômodo há uma página escondida.'},
 {n:'O Mascarado Sem Nome',r:'K',q:'Ninguém lembra do meu rosto.',h:'Recusa',d:'Recuse um duelo sem dar ponto ao outro time.'},
 {n:'O Zelador do Lago',r:'Q',q:'A água sempre volta.',h:'Maré',d:'Num desempate, você ganha vantagem.'},
 {n:'O Relojoeiro',r:'Q',q:'Sempre falta um minuto.',h:'Hora extra',d:'Seu time pode lançar um duelo a mais neste capítulo.'},
 {n:'A Enfermeira',r:'J',q:'Uma erva verde resolve quase tudo.',h:'Erva verde',d:'Troque a sua missão deste capítulo por outra.',u:'troca'},
-{n:'O Escritor Fantasma',r:'J',q:'Eu escrevi o seu final.',h:'Palavra proibida',d:'Escolha uma palavra. Por 10 minutos, seu time ganha +1 quando o outro time a disser (máximo 3).'},
+{n:'O Escritor Fantasma',r:'J',q:'Eu escrevi o seu final.',h:'Palavra proibida',d:'Escolha uma palavra. Por 10 minutos, marque no celular quem do outro time a disser: +1 cada vez (máximo 3).'},
 {n:'O Vigia do Farol',r:'10',q:'Nada passa pela minha luz.',h:'Luz forte',d:'A próxima página que você achar vale +3 em vez de +2.'},
 {n:'A Sonâmbula',r:'10',q:'Eu vi isso num sonho.',h:'Sussurro',d:'Diga ao Autor quem você acha que é o Infiltrado do seu time. Ele responde "quente" ou "frio".'},
-{n:'O Pianista',r:'9',q:'Eu ouço o que ninguém toca.',h:'Intuição',d:'Peça ao Autor, pessoalmente, uma pista sobre o Infiltrado do seu time.',u:'pessoal'},
-{n:'A Perfumista',r:'9',q:'Todo segredo deixa um rastro.',h:'Intuição',d:'Peça ao Autor, pessoalmente, uma pista sobre o Infiltrado do seu time.',u:'pessoal'},
+{n:'O Pianista',r:'9',q:'Eu ouço o que ninguém toca.',h:'Intuição',d:'Peça ao Autor uma pista sobre o Infiltrado do seu time.'},
+{n:'A Perfumista',r:'9',q:'Todo segredo deixa um rastro.',h:'Intuição',d:'Peça ao Autor uma pista sobre o Infiltrado do seu time.'},
 {n:'O Mentiroso',r:'8',q:'Pode confiar em mim.',h:'Pernas curtas',d:'Qualquer habilidade usada sobre você funciona ao contrário.',u:'passiva'},
 {n:'A Mecânica',r:'8',q:'Deixa que eu conserto.',h:'Pane',d:'Você escolhe o jogo de um duelo, mesmo que seu time tenha desafiado.'}];
 const SUIT={L:'<svg viewBox="0 0 36 36"><path d="M13 3h10v4h-10zM10 8h16v5l4 5v15H6V18l4-5z" fill="currentColor"/><path d="M18 15c5 6 5 9 0 14-5-5-5-8 0-14z" fill="#efe4c8"/></svg>',S:'<svg viewBox="0 0 36 36"><path d="M3 8q15-8 30 0v10q0 13-15 16Q3 31 3 18z" fill="currentColor"/><path d="M8 17q4-4 8 0-4 3-8 0zM20 17q4-4 8 0-4 3-8 0zM12 25q6 4 12 0" fill="#efe4c8"/></svg>'};
@@ -375,6 +402,7 @@ function cardFront(k,txt=true){const c=CARDS[k],t=teamOf(k),ix=`${c.r}${SUIT[t]}
 function cardBack(t){const a=t==='L'?'#0f5e63':'#8c1024',b=t==='L'?'#f2a51f':'#ffb0a0';let r='';for(let i=0;i<24;i++)r+=`<path d="M100 145L${100+260*Math.cos(i*Math.PI/12)} ${145+260*Math.sin(i*Math.PI/12)}L${100+260*Math.cos((i+.5)*Math.PI/12)} ${145+260*Math.sin((i+.5)*Math.PI/12)}Z" fill="#17110d" opacity=".32"/>`;
 return `<div class="cd-b"><svg viewBox="0 0 200 290" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="290" fill="${a}"/>${r}<path d="M12 12H188V278H12Z M20 40L40 20H160L180 40V250L160 270H40L20 250Z" fill="none" stroke="${b}" stroke-width="2.5"/><path d="M100 62L162 145L100 228L38 145Z" fill="#17110d" stroke="${b}" stroke-width="4"/><path d="M100 78L150 145L100 212L50 145Z" fill="none" stroke="${b}" stroke-width="1.5"/><g transform="translate(68 113) scale(1.78)" color="${b}">${SUIT[t].replace(/<\/?svg[^>]*>/g,'').replace(/#efe4c8/g,'#17110d')}</g><g fill="${b}">${[[100,32],[100,258],[32,145],[168,145]].map(([x,y])=>`<path d="M${x} ${y-9}L${x+6} ${y}L${x} ${y+9}L${x-6} ${y}Z"/>`).join('')}</g></svg></div>`}
 
+const API='https://capitulo26.wikinerds22.workers.dev',SALA='festa';
 const FONE=atob('NTUxMTk4MDc4NDQ0MA==');
 const SLOTS=[['K7RM','L','m'],['T3VA','S','m'],['B9QE','L','m'],['N4WX','S','m'],['H2LC','L','i'],['P8DZ','S','i'],['F5JU','L','m'],['R6YB','S','m'],['M3TK','L','m'],['V7GH','S','m'],['D4NS','L','v'],['Q9EP','S','v'],['W2AF','L','m'],['X5LR','S','m']];
 const TEAM={L:{n:'Lanternas',c:'#f2a93b',f:'Alguém viu meu isqueiro por aí?'},S:{n:'Seita das Máscaras',c:'#d0142c',f:'Essa casa me lembra um sonho que eu tive.'}};
@@ -408,35 +436,84 @@ function open(k){
   $('tm').textContent='Seu time';$('tname').textContent=T.n;$('who').textContent='Papel nº '+(k+1)+' · código '+code;
   const R=TEAM[realT(k)];
   if(r==='m'){$('role').textContent='Membro';$('rdesc').textContent='Cumpra suas missões e ajude seu time a vencer. Desconfie de todos: há um Infiltrado entre vocês.';$('fala').innerHTML='';$('fala').append(Object.assign(document.createElement('b'),{textContent:'Sinal do Vidente do seu time'}),T.f);$('fala').hidden=false}
-  if(r==='v'){$('role').textContent='Vidente';$('rdesc').textContent='Uma vez na festa, procure o Couto pessoalmente e peça uma pista sobre o Infiltrado. Para se revelar ao time, solte a fala abaixo numa conversa. Cuidado: o Infiltrado pode te caçar.';$('fala').innerHTML='';$('fala').append(Object.assign(document.createElement('b'),{textContent:'Sua fala secreta'}),T.f);$('fala').hidden=false}
+  if(r==='v'){$('role').textContent='Vidente';$('rdesc').textContent='Uma vez na festa, use a sua carta para pedir ao Couto uma pista sobre o Infiltrado. A resposta chega aqui no jogo. Para se revelar ao time, solte a fala abaixo numa conversa. Cuidado: o Infiltrado pode te caçar.';$('fala').innerHTML='';$('fala').append(Object.assign(document.createElement('b'),{textContent:'Sua fala secreta'}),T.f);$('fala').hidden=false}
   if(r==='i'){$('role').textContent='Infiltrado';$('rdesc').textContent='Você finge ser de '+T.n+', mas pertence a '+R.n+'. Seus pontos vão para '+R.n+'. Mostre só a missão de fachada; a verdadeira é segredo. Você não conhece a fala do Vidente. Toque na carta para fechar: fechada, sua tela parece a de um membro comum.';$('fala').hidden=true}
   sec.classList.remove('open');$('tapme').hidden=false;$('cbk').innerHTML=cardBack(t);$('cft').innerHTML=cardFront(k);tabC=Math.max(0,Math.min(2,unlocked()-1));$('acz').hidden=true;$('accn').value=st.get(my('acc'))||'';$('accn').readOnly=!!st.get(my('acc'));$('acc').textContent=st.get(my('acc'))?'Reenviar minha acusação':'Acusar o Vidente';
   $('duelo').href=wa(`#${code} #DUELO\n${T.n} desafia o time adversário para um duelo!`);
+  $('riv').hidden=true;$('duelo').onclick=rivais;
   $('acc').onclick=e=>{const n=$('accn').value.trim();if(!n){e.preventDefault();$('accn').focus();return}st.set(my('acc'),n);$('accn').readOnly=true;setTimeout(()=>{$('acc').textContent='Reenviar minha acusação'},400);$('acc').href=wa(`#${code} #ACUSA\nAcho que o Vidente é: ${n}`)};
-  tabs();
+  tabs();oi();recsR();urna();
 }
 
-function habR(){
+async function rivais(e){e.preventDefault();const d=$('riv'),l=$('rivl'),[code,t]=SLOTS[K];if(!d.hidden){d.hidden=true;return}
+  l.textContent='';$('rivp').textContent='Procurando quem está na festa...';d.hidden=false;let x=null;
+  try{const c=new AbortController(),q=setTimeout(()=>c.abort(),7000);x=await fetch(API+'/rivais?sala='+SALA+'&codigo='+code,{signal:c.signal}).then(r=>r.ok?r.json():null).finally(()=>clearTimeout(q))}catch(z){}
+  if(!Array.isArray(x)){d.hidden=true;folha('Não consegui avisar o Autor','A internet pode ter caído. Mande pelo WhatsApp e diga quem você quer desafiar.',`#${code} #DUELO
+Desafio do time ${TEAM[t].n}.`);return}
+  $('rivp').textContent=x.length?'Quem você quer desafiar?':'Ninguém do outro time entrou ainda. Tente daqui a pouco.';
+  x.forEach(p=>{const a=document.createElement('a');a.className='btn ghost row';a.textContent=p.nome;a.href=wa(`#${code} #DUELO #V${p.v}
+Desafio: ${p.nome}`);a.addEventListener('click',()=>setTimeout(()=>{d.hidden=true},50));l.append(a)})}
+let votA=false,votM=null,votAd=false,recA=null,recL=[],eraK=-1;
+const kk=()=>{if(!$('gate').hidden||!$('lock').hidden)return -1;const c=st.get('code');return c?find(c):-1};
+async function urna(v){const k0=kk();if(k0<0)return null;const code=SLOTS[k0][0],c=new AbortController(),q=setTimeout(()=>c.abort(),7000);let x=null;
+  try{x=await fetch(API+'/urna?sala='+SALA+(v?'':'&codigo='+code),v?{method:'POST',body:JSON.stringify({codigo:code,v}),signal:c.signal}:{signal:c.signal}).then(r=>r.ok?r.json():null)}catch(z){}clearTimeout(q);
+  if(kk()!==k0||!x)return null;if(eraK!==k0){eraK=k0;votA=votAd=false;recA=null;recL=[]}
+  if(x.rec){recL=x.rec;recsR();palR(x);avisa()}
+  const abriu=x.aberta&&!votA;if(!x.aberta&&votA){$('votO').hidden=true;toast('Votação encerrada. Olhe para a TV.')}
+  votA=!!x.aberta;if(x.lista||!votA)votM=x.meu;$('vbar').hidden=!votA||(x.lista&&!x.lista.length);if(!votA){votAd=false;return x}if(!x.lista)return x;
+  const eu=x.lista.find(p=>p.v===x.meu);$('vbar').className='vbar'+(eu?' ok':'');$('vbar').innerHTML=eu?'Voto registrado<small>Toque para mudar</small>':'Votação aberta<small>Toque aqui para votar no Infiltrado</small>';
+  if(!x.lista.length)return x;
+  $('votP').textContent=eu?'Você pode mudar até o Autor encerrar.':'Vote em alguém do seu time. Não mostre a tela.';$('votX').textContent=eu?'Voltar ao jogo':'Decidir depois';
+  const l=$('votL'),as=JSON.stringify([x.lista,x.meu]);if(l.dataset.a!==as){l.dataset.a=as;l.textContent='';
+    x.lista.forEach(p=>{const b=document.createElement('button');b.type='button';b.className='btn'+(x.meu===p.v?'':' ghost');b.textContent=(x.meu===p.v?'✓ ':'')+p.nome;b.setAttribute('aria-pressed',x.meu===p.v);b.onclick=async()=>{b.disabled=true;const y=await urna(p.v);b.disabled=false;toast(y&&y.ok?'Voto registrado!':y?'A votação já encerrou.':'Sem internet. Tente de novo ou avise o Autor.',y&&y.ok?'':'no');if(y&&y.ok)$('votO').hidden=true};l.append(b)})}
+  if(abriu&&!eu&&!votAd){$('votO').hidden=false;treme()}return x}
+const treme=()=>{try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}};
+$('vbar').onclick=()=>{$('votO').hidden=false};$('votX').onclick=()=>{votAd=true;$('votO').hidden=true};
+const lidas=()=>{try{return JSON.parse(st.get('lidas')||'[]')}catch(e){return[]}};
+function avisa(){if(!$('recO').hidden)return;const m=recL.find(x=>!x.l&&!lidas().includes(x.id));if(!m)return;recA=m;$('recT').hidden=true;$('recP').hidden=false;$('recB').textContent='Ler agora';$('recO').querySelector('h2').textContent=m.a||(m.h==='Recado do Autor'?'Recado do Autor':'O Autor respondeu');$('recO').hidden=false;treme()}
+$('recB').onclick=()=>{if(!recA)return;if($('recT').hidden){$('recT').textContent=txM(recA);$('recT').hidden=false;$('recP').hidden=true;$('recB').textContent='Entendi, fechar';st.set('lidas',JSON.stringify([...lidas(),recA.id]));posta('/lida',{codigo:SLOTS[eraK][0],id:recA.id}).catch(()=>{});return}
+  $('recO').hidden=true;$('recT').textContent='';recA=null;avisa()};
+const txM=m=>m.t+(m.mi>=0?' '+M[m.mi]:'');
+function recsR(){const b=$('recs');b.textContent='';if(K<0||K!==eraK)return;const li=lidas();recL.filter(m=>m.l||li.includes(m.id)).forEach(m=>{const d=document.createElement('div');d.className='rcb';d.textContent=txM(m);d.prepend(Object.assign(document.createElement('small'),{textContent:m.h}));b.append(d)});
+  if([0,2,9,10,11].includes(K)&&st.get(my('hab'))&&!recL.some(m=>m.h===CARDS[K].h)){const d=document.createElement('p');d.className='mini';d.textContent='A resposta do Autor vai aparecer aqui no jogo.';b.append(d)}}
+$('out').addEventListener('click',()=>{['votO','recO','vbar'].forEach(i=>{$(i).hidden=true});eraK=-1;recL=[]});
+setInterval(()=>{if(!document.hidden)urna()},8000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)urna()});
+async function alvo(e){e.preventDefault();const l=$('hbl');l.textContent='Procurando seu time...';const x=await urna();l.textContent='';const base='#'+SLOTS[K][0]+' #HAB',fim='\n'+CARDS[K].n+' usa: '+CARDS[K].h;
+  const G=x&&(K===1?x.gente:x.lista),rot=K===1?'Investigar: ':'Suspeito: ';if(!G||!G.length){if(x){l.textContent=K===1?'Ninguém liberou um capítulo ainda. Tente daqui a pouco.':'Ninguém mais do seu time entrou ainda.';return}folha('Não consegui avisar o Autor','Mande pelo WhatsApp e diga quem é a pessoa.',base+fim+'\n'+rot);return}
+  l.textContent=K===1?'Quem você quer investigar?':'De quem você desconfia?';G.forEach(p=>{const a=document.createElement('a');a.className='btn ghost row';a.dataset.hab='';a.textContent=p.nome;a.href=wa(base+' #V'+p.v+fim+'\n'+rot+p.nome);l.append(a)})}
+let palK='';
+function palR(x){const b=$('pal');if(K!==7||!x||!x.pal){b.textContent='';palK='';return}const p=x.pal,n=p.n.filter(q=>q.ok!==false).length,k=JSON.stringify([p,x.gente]);if(k===palK)return;palK=k;b.textContent='';
+  const h=(t,c,s)=>{const e=document.createElement(t);e.className=c;e.textContent=s;b.append(e);return e},hm=t=>new Date(t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}).replace(':','h');
+  h('div','habn','Sua palavra proibida');h('div','palx',p.x);h('p','mini',p.fim?'O tempo acabou.':n>=3?'Você já marcou 3 vezes.':`Vale até ${hm(p.ate)}. ${n} de 3 marcadas.`);
+  p.n.forEach(q=>h('div','rcb',`${hm(q.id)} · ${q.nome} · ${q.ok===null?'o Autor vai conferir':q.ok?'valeu +1':'não valeu'}`));
+  if(p.fim||n>=3)return;const bt=h('button','btn','Alguém falou!');bt.type='button';bt.style.marginTop='12px';const l=h('div','mini','');l.hidden=true;bt.onclick=()=>{l.hidden=!l.hidden};
+  l.append('Quem falou a palavra?');(x.gente||[]).forEach(g=>{const a=document.createElement('a');a.className='btn ghost row';a.textContent=g.nome;a.href=wa('#'+SLOTS[7][0]+' #PAL #V'+g.v+'\nDisse a palavra: '+g.nome);a.addEventListener('click',()=>setTimeout(()=>{l.hidden=true},60));l.append(a)})}
+const AMB=()=>{document.body.dataset.cap=K>=0?unlocked():0};
+function habR(){AMB();
   const c=CARDS[K],code=SLOTS[K][0],ok=st.get(my('hab')),h=$('hab');
   if(c.u==='passiva'){h.innerHTML='<div class="habn">Habilidade sempre ativa</div><p>Você não precisa fazer nada. O Autor cuida do truque.</p>';return}
   if(c.u==='pessoal'){h.innerHTML='<div class="habn">Uma vez na festa</div><p>Esta só vale pessoalmente. Chame o Couto num canto.</p>';return}
   const cap=unlocked()-1,troca=c.u==='troca';
   if(troca&&!ok&&(cap<0||st.get(my('m'+cap)))){h.innerHTML=`<div class="habn">Uma vez na festa</div><p>${cap<0?'Libere o capítulo 1 para poder trocar.':'Você já cumpriu a missão deste capítulo.'}</p>`;return}
+  if(!ok&&(K===9||K===1)){h.innerHTML='<div class="habn">Uma vez na festa</div><button class="btn" id="hbb" type="button">Usar '+c.h+'</button><div id="hbl" class="mini"></div>';$('hbb').onclick=alvo;return}
+  if(!ok&&K===7){h.innerHTML='<div class="habn">Uma vez na festa</div><form id="hbf"><input class="f" id="hbp" maxlength="30" placeholder="Qual palavra?" aria-label="Palavra proibida" autocomplete="off" style="text-transform:none;letter-spacing:0;font-size:18px;margin-bottom:10px"><button class="btn">Usar '+c.h+'</button></form>';
+    $('hbf').onsubmit=e=>{e.preventDefault();const p=$('hbp').value.trim();if(!p){$('hbp').focus();return}const a=document.createElement('a');a.dataset.hab='';a.hidden=true;a.href=wa('#'+code+' #HAB\n'+c.n+' usa: '+c.h+'\nPalavra: '+p);h.append(a);a.click()};return}
   const u=wa(`#${code} #HAB${troca?' #C'+(+(ok?st.get(my('troca')):cap)+1):''}\n${c.n} usa: ${c.h}${c.u==='foto'?'\n(mando a foto em seguida)':''}`);
-  h.innerHTML='<div class="habn">Uma vez na festa</div>'+(ok?`<div class="stamp">Usada</div><a class="again" href="${u}">O WhatsApp não abriu? Enviar de novo</a>`:`<a class="btn" data-hab href="${u}">Usar ${c.h}</a>`)+(c.u==='foto'?'<p class="mini">Depois da mensagem, mande a foto na mesma conversa.</p>':'');
+  h.innerHTML='<div class="habn">Uma vez na festa</div>'+(ok?`<div class="stamp">Usada</div><a class="again" href="${u}">Não chegou? Enviar de novo</a>`:`<a class="btn" data-hab href="${u}">Usar ${c.h}</a>`)+(c.u==='foto'?'<p class="mini">Depois de tocar, você manda a foto pelo WhatsApp.</p>':'');
 }
-$('hab').addEventListener('click',e=>{if(!e.target.closest('[data-hab]'))return;const cap=unlocked()-1;setTimeout(()=>{st.set(my('hab'),'1');if(CARDS[K].u==='troca')st.set(my('troca'),String(cap));habR();chap()},400)});
+$('hab').addEventListener('click',e=>{if(!e.target.closest('[data-hab]'))return;const cap=unlocked()-1;setTimeout(()=>{st.set(my('hab'),'1');if(CARDS[K].u==='troca')st.set(my('troca'),String(cap));habR();recsR();chap()},400)});
 function tabs(){
   habR();
   const u=unlocked();
   $('tabs').innerHTML=CH.map((n,i)=>`<button class="tab" role="tab" data-c="${i}" aria-selected="${i===tabC}">Cap. ${i+1}<small>${i<u?n:'trancado'}</small></button>`).join('');
   chap();
 }
-const act=(ok,k,u)=>ok?`<div class="stamp">Cumprida</div><a class="again" href="${u}">O WhatsApp não abriu? Enviar de novo</a>`:`<a class="btn" data-k="${k}" href="${u}">Missão cumprida</a>`;
+const act=(ok,k,u)=>ok?`<div class="stamp">Cumprida</div><a class="again" href="${u}">Não chegou? Enviar de novo</a>`:`<a class="btn" data-k="${k}" href="${u}">Missão cumprida</a>`;
 function chapterIn(c){
-  const o=$('cine');$('cineK').textContent='Capítulo '+(c+1);$('cineT').textContent=CH[c];$('cineT').dataset.t=CH[c];
+  const o=$('cine');o.dataset.c=c;$('cineK').textContent='Capítulo '+(c+1);$('cineT').textContent=CH[c];$('cineT').dataset.t=CH[c];
   o.hidden=false;o.classList.remove('go');void o.offsetWidth;o.classList.add('go');flash();
-  let done=false;const end=()=>{if(done)return;done=true;o.hidden=true;o.onclick=null;tabC=c;tabs();$('tabs').scrollIntoView({block:'center'})};
+  let done=false;const end=()=>{if(done)return;done=true;o.hidden=true;o.onclick=null;tabC=c;tabs();oi();$('tabs').scrollIntoView({block:'center'})};
   o.onclick=end;setTimeout(end,2600);
 }
 function chap(){
@@ -463,8 +540,8 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)re
 $('chv').addEventListener('click',e=>{if(e.target.closest('[data-rev]')){tog();return}const a=e.target.closest('a[data-k]');if(!a)return;st.set(my(a.dataset.k),'1');setTimeout(()=>{chap();habR()},400)});
 const tog=()=>{const o=sec.classList.toggle('open');$('tapme').hidden=o;if(SLOTS[K][2]==='i'){$('acz').hidden=!o;chap()}};sec.addEventListener('click',tog);sec.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog()}});
 
-$('gf').addEventListener('submit',e=>{e.preventDefault();const k=find($('code').value);if(k<0){$('gerr').textContent='Código não encontrado. Confira o papel.';return}st.set('code',SLOTS[k][0]);route()});
-$('out').addEventListener('click',()=>{st.set('code','');K=-1;$('out').hidden=true;$('code').value='';route(true)});
+$('gf').addEventListener('submit',e=>{e.preventDefault();const k=find($('code').value);if(k<0){$('gerr').textContent='Código não encontrado. Confira o papel.';return}entrar(k,$('gname').value.trim(),$('gerr'),e.target.querySelector('[type=submit]'))});
+$('out').addEventListener('click',()=>{devolve();st.set('code','');K=-1;$('out').hidden=true;$('code').value='';route(true)});
 
 function showArt(a){
   const i=ART.findIndex(x=>x[0]===a);if(i<0)return false;
@@ -480,7 +557,7 @@ function showArt(a){
   $('asend').hidden=false;$('asend').href=wa(`#${SLOTS[k][0]} #A${i+1}\nEncontrei: ${ART[i][1]}`);
   return true;
 }
-$('af').addEventListener('submit',e=>{e.preventDefault();const k=find($('acode').value);if(k<0){$('aerr').textContent='Código não encontrado. Confira o papel.';return}$('aerr').textContent='';st.set('code',SLOTS[k][0]);route()});
+$('af').addEventListener('submit',e=>{e.preventDefault();const k=find($('acode').value);if(k<0){$('aerr').textContent='Código não encontrado. Confira o papel.';return}entrar(k,'',$('aerr'),e.target.querySelector('[type=submit]'))});
 $('aback').addEventListener('click',()=>{history.replaceState(null,'',location.pathname+location.search);route(true)});
 
 const OPEN_AT=new Date('2026-12-26T17:00:00-03:00').getTime();
@@ -488,7 +565,7 @@ if(Date.now()>=OPEN_AT&&st.get('teste')==='1')st.clear();
 function isOpen(){return Date.now()>=OPEN_AT||st.get('teste')==='1'}
 function bar(){$('tbar').hidden=!(st.get('teste')==='1'&&Date.now()<OPEN_AT)}
 let taps=0,tapT;$('lkT').addEventListener('click',()=>{clearTimeout(tapT);tapT=setTimeout(()=>{taps=0},1500);if(++taps>=7){taps=0;st.set('teste','1');route()}});
-$('tclr').addEventListener('click',()=>{st.clear();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}K=-1;$('out').hidden=true;$('code').value='';route(true)});
+$('tclr').addEventListener('click',()=>{devolve();st.clear();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}K=-1;$('out').hidden=true;$('code').value='';route(true)});
 function flash(){const f=$('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
 let cdT=null,typed=false;
 function showLock(){
@@ -514,10 +591,28 @@ $('inst').addEventListener('click',e=>{const b=e.target.closest('[data-os]');if(
 if(/iPhone|iPad|iPod/.test(navigator.userAgent)){$('inst').querySelector('[data-os=i]').click()}
 const norm=t=>t.toLowerCase().normalize('NFD').replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim().replace(/^(o|a) /,'');
 $('pgF').addEventListener('submit',e=>{e.preventDefault();const a=ART.find(x=>norm(x[1])===norm($('pgT').value));if(!a){$('pgE').textContent='Título não encontrado. Copie igual está na página.';return}$('pgE').textContent='';$('pgT').value='';$('pgT').blur();showArt(a[0]);scrollTo(0,0)});
-let shTm;
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="https://wa.me/"]');if(!a||e.defaultPrevented)return;const t=decodeURIComponent(a.href.split('text=')[1]);clearTimeout(shTm);shTm=setTimeout(()=>{if(document.hidden)return;$('shT').value=t;$('shC').textContent='Copiar mensagem';$('sheet').hidden=false},6000)});
+let toT;const toast=(t,c)=>{const x=$('toast');x.hidden=true;void x.offsetWidth;x.textContent=t;x.className='toast '+(c||'');x.hidden=false;clearTimeout(toT);if(c!=='ir')toT=setTimeout(()=>{x.hidden=true},5000)};
+const folha=(h,p,t)=>{$('toast').hidden=true;$('shH').textContent=h;$('shP').textContent=p;$('shT').value=t;$('shW').href=wa(t);$('shC').textContent='Copiar mensagem';$('sheet').hidden=false};
+const posta=(rota,o)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),7000);return fetch(API+rota+'?sala='+SALA,{method:'POST',body:JSON.stringify(o),signal:c.signal}).then(r=>{if(!r.ok)throw 0;return r.json()}).finally(()=>clearTimeout(t))};
+const ap=()=>{let a=st.get('ap');if(!a){a=Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,'0')).join('');st.set('ap',a)}return a};
+const capDe=k=>+(st.get(SLOTS[k][0]+'_ch')||0);
+function oi(){const k=K;posta('/oi',{codigo:SLOTS[k][0],nome:st.get('nome')||'',cap:unlocked(),ap:ap()}).then(r=>{if(r&&r.ocupado&&K===k){sairDaqui();$('gerr').textContent=`Este código está com ${r.ocupado}. Confira o seu papel ou fale com o Couto.`}}).catch(()=>{})}
+function sairDaqui(){st.set('code','');K=-1;$('out').hidden=true;['votO','recO','vbar'].forEach(i=>{$(i).hidden=true});route(true)}
+const devolve=()=>{const k=kk();if(k>=0)posta('/sair',{codigo:SLOTS[k][0],ap:ap()}).catch(()=>{})};
+async function entrar(k,nome,er,bt){const code=SLOTS[k][0],pede=(n,eu)=>posta('/oi',{codigo:code,nome:n,cap:capDe(k),ap:ap(),eu});er.textContent='';bt.disabled=true;let r=null;try{r=await pede(nome,0)}catch(e){}bt.disabled=false;
+  const abre=()=>{if(nome)st.set('nome',nome);st.set('code',code);route()};if(!r||!r.ocupado){abre();return}
+  if(nome&&!r.mesmo){er.textContent=`Este código já está com ${r.ocupado}. Confira o seu papel ou fale com o Couto.`;return}
+  er.textContent=`Este código já está em uso por ${r.ocupado} em outro celular. É você? `;const b=document.createElement('button');b.type='button';b.className='btn ghost';b.style.marginTop='10px';b.textContent='Sim, continuar aqui';b.onclick=async()=>{b.disabled=true;let x=null;try{x=await pede(r.ocupado,1)}catch(e){}if(x&&x.ok){nome=nome||r.ocupado;er.textContent='';abre()}else b.disabled=false};er.append(b)}
+const DIZ={missao:'Missão registrada!',pagina:'Página registrada! Você chegou primeiro.',hab:'Habilidade usada. O Autor já sabe.',acusa:'Acusação enviada. Aguarde o Autor.',duelo:'Duelo lançado! Olhe para a TV.',repetida:'Isso já estava registrado.',pega:'Tarde demais: outra pessoa já reivindicou esta página.',duelo_aberto:'Já tem um duelo rolando. Espere ele terminar.',palavra:'Marcado! O Autor vai conferir.',pal_fim:'O tempo da palavra acabou.',pal_max:'Você já marcou 3 vezes.',sem_cap:'Essa pessoa ainda não liberou um capítulo.',sem_duelo:'Só dá para usar quando o outro time desafiar o seu.'};
+const indo=new Set();
+document.addEventListener('click',async e=>{const a=e.target.closest('a[href^="https://wa.me/"]');if(!a||e.defaultPrevented||'wa' in a.dataset)return;e.preventDefault();
+  const t=decodeURIComponent(a.href.split('text=')[1]);if(indo.has(t))return;indo.add(t);toast('Enviando ao Autor...','ir');let r=null;
+  for(let i=0;i<2&&!r;i++)try{r=await posta('/enviar',{texto:t})}catch(x){}
+  indo.delete(t);
+  if(r&&DIZ[r.cod]){if('hab' in a.dataset||r.cod==='palavra')urna();if(r.cod==='sem_cap'||r.cod==='sem_duelo')setTimeout(()=>{st.set(my('hab'),'');habR();recsR()},900);toast(DIZ[r.cod],r.ok?'':'no');if(r.cod==='hab'&&K>=0&&CARDS[K].u==='foto')setTimeout(()=>folha('Agora mande a foto','Abra o WhatsApp e envie a foto da pessoa ao Couto. A resposta chega aqui no jogo.','#'+SLOTS[K][0]+' Foto para a Revelação'),1200)}
+  else folha('Não consegui avisar o Autor','A internet pode ter caído. Mande pelo WhatsApp, funciona igual.',t)});
 $('shC').addEventListener('click',async()=>{const t=$('shT');let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){t.focus();t.select();t.setSelectionRange(0,999);try{ok=document.execCommand('copy')}catch(x){}}$('shC').textContent=ok?'Copiada! Cole no WhatsApp':'Segure o texto acima para copiar'});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(shTm);$('sheet').hidden=true}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)$('sheet').hidden=true});
 $('shX').addEventListener('click',()=>{$('sheet').hidden=true});
 $('fbar').hidden=/^https?:$/.test(location.protocol);
 let ipr=null;const ibs=v=>{$('ib1').hidden=$('ib2').hidden=!v};
