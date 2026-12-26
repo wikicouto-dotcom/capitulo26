@@ -63,6 +63,7 @@ input.i,select.i,textarea.i{width:100%;min-height:44px;padding:8px 12px;backgrou
   <div class="sala" id="sala" hidden>Sala de TESTE. Nada daqui aparece no jogo da festa.</div>
   <div class="off" id="off" hidden>Sem conexão com o servidor. Pode continuar: salvo aqui e envio quando voltar.</div>
   <section class="board" id="board"></section>
+  <button class="b s" id="avb" type="button" style="margin:0 0 12px">Ligar som e vibração neste celular</button>
   <div id="avs" aria-live="polite"></div>
   <div class="tvc"><b>Mostrar na TV</b><div id="rvb"></div><div id="tvb"></div></div>
 
@@ -426,8 +427,16 @@ const CERTO=a=>a.k===9&&a.r>=0?(a.r===inf('S')?'Quente':'Frio'):'';
 const RESP={0:[['É do time','A pessoa da foto é mesmo do seu time.'],['Não é do time','A pessoa da foto NÃO é do seu time.']],9:[['Quente','Quente.'],['Frio','Frio.']]};
 function respR(a){if(a.tipo==='pal')return `<button class="b s p" data-pl="${a.id}" data-ok="1">Vale +1</button><button class="b s" data-pl="${a.id}">Não vale</button>`;if(a.tipo!=='hab')return'';if(RESP[a.k])return RESP[a.k].map((x,i)=>`<button class="b s ${CERTO(a)===x[0]?'p':''}" data-rq="${a.id}" data-i="${i}">${x[0]}</button>`).join('');
   return a.k===2||a.k===10||a.k===11?`<form class="rf" data-rf="${a.id}"><input class="i" data-ri="${a.id}" maxlength="120" placeholder="${a.k===2?'Onde está? Ex.: na cozinha':'Escreva a pista'}" aria-label="Resposta"><button class="b s p">Responder</button></form>`:''}
+let avOn=false,avVi=new Set(),trava=null;
+const acesa=async()=>{try{if(!document.hidden&&(!trava||trava.released)&&navigator.wakeLock)trava=await navigator.wakeLock.request('screen')}catch(e){}};
+const chama=()=>{SOM.on();SOM.sino();setTimeout(()=>SOM.sino(),260);try{navigator.vibrate&&navigator.vibrate([250,120,250])}catch(e){}};
+function soaAv(){const n=S.avisos.filter(a=>!avVi.has(a.id));avVi=new Set(S.avisos.map(a=>a.id));document.title=(S.avisos.length?'('+S.avisos.length+') ':'')+'Painel do Autor';if(avOn&&n.length&&$('tvo').hidden)chama()}
+const avB=()=>{$('avb').textContent=avOn?'Som e vibração: ligados':'Ligar som e vibração neste celular';$('avb').classList.toggle('on',avOn)};
+$('avb').onclick=()=>{avOn=!avOn;avB();if(avOn){chama();acesa()}else if(trava){trava.release().catch(()=>{});trava=null}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(avOn||!$('tvo').hidden))acesa()});
+$('tv').addEventListener('click',acesa);
 let avH='';function avR(){const h=S.avisos.map(a=>`<div class="av"><span>${AV[a.tipo]?AV[a.tipo](a.k,a):''}</span>${respR(a)}${a.tipo==='hab'||a.tipo==='pal'?'':'<button class="b s" data-irdue>Abrir Duelos</button>'}${a.tipo==='pal'?'':`<button class="b s" data-av0="${a.id}">Feito</button>`}</div>`).join('');
-  if(h===avH)return;avH=h;const v={},f=document.activeElement,q=f&&f.dataset?f.dataset.ri:0;document.querySelectorAll('[data-ri]').forEach(x=>{v[x.dataset.ri]=x.value});$('avs').innerHTML=h;
+  soaAv();if(h===avH)return;avH=h;const v={},f=document.activeElement,q=f&&f.dataset?f.dataset.ri:0;document.querySelectorAll('[data-ri]').forEach(x=>{v[x.dataset.ri]=x.value});$('avs').innerHTML=h;
   document.querySelectorAll('[data-ri]').forEach(x=>{x.value=v[x.dataset.ri]||'';if(q===x.dataset.ri)x.focus()})}
 $('avs').addEventListener('submit',e=>{e.preventDefault();const id=e.target.dataset.rf,a=find(S.avisos,id),t=e.target.querySelector('input').value.trim();if(!a||!t)return;manda(a.k,CARDS[a.k].h,(a.k===2?'Procure a página aqui: ':'')+t,1);S.avisos=S.avisos.filter(x=>x!==a);save()});
 $('avs').addEventListener('click',e=>{const d=e.target.dataset;if(d.pl){const a=find(S.avisos,d.pl),p=a&&find(S.pals,a.p);if(!a)return;if(p)p.ok=!!d.ok;if(d.ok)S.log.push({id:Date.now(),type:'p',k:7,r:a.r,team:'S',pts:1});S.avisos=S.avisos.filter(x=>x!==a);save();return}if(!d.rq)return;const a=find(S.avisos,d.rq);if(!a)return;manda(a.k,CARDS[a.k].h,RESP[a.k][d.i][1],1);S.avisos=S.avisos.filter(x=>x!==a);save()});
