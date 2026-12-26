@@ -64,7 +64,7 @@ input.i,select.i,textarea.i{width:100%;min-height:44px;padding:8px 12px;backgrou
   <div class="off" id="off" hidden>Sem conexão com o servidor. Pode continuar: salvo aqui e envio quando voltar.</div>
   <section class="board" id="board"></section>
   <div id="avs" aria-live="polite"></div>
-  <div class="tvc"><b>Mostrar na TV</b><div id="tvb"></div></div>
+  <div class="tvc"><b>Mostrar na TV</b><div id="rvb"></div><div id="tvb"></div></div>
 
 <style>
 .paste{background:var(--card);border:1px solid var(--line);padding:14px 16px;margin-bottom:16px}
@@ -175,6 +175,25 @@ input.i,select.i,textarea.i{width:100%;min-height:44px;padding:8px 12px;backgrou
 .nov{position:absolute;right:2.5vw;top:4vh;z-index:7;display:flex;gap:1.2vw;align-items:center;max-width:42vw;padding:2vh 2vw;background:#0c0b0bf2;border:1px solid #ffffff30;border-left:6px solid #d0142c;box-shadow:0 20px 80px #000;text-align:left;animation:nvi 5s both}.nov svg{width:clamp(36px,4vw,72px);height:clamp(36px,4vw,72px);flex:none}.nov b{display:block;font:400 clamp(24px,2.5vw,46px)/1.1 Anton,Impact,sans-serif;text-transform:uppercase}.nov span{font:600 clamp(14px,1.35vw,24px)/1.35 Inter,sans-serif;color:#d8d2c6}
 @keyframes nvi{0%{opacity:0;transform:translateX(60%)}8%,90%{opacity:1;transform:none}100%{opacity:0;transform:translateX(30%)}}
 .st.du .ar{height:51vh}.st.du .fg{width:calc(43vh*200/262);margin-top:-23vh}.st.du .tie{margin-top:4.5vh}
+.amb{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none;opacity:0;transition:opacity 1.6s}
+.tvo[data-c="1"] .amb{opacity:1;background:radial-gradient(ellipse 34% 48% at 50% 104%,#f2a93b3d,#0000 70%);animation:brasa 3.4s ease-in-out infinite}
+.tvo[data-c="2"] .amb,.tvo[data-c="r"] .amb{opacity:1;background:radial-gradient(ellipse 80% 75% at 50% 108%,#b0061fb8,#4a020f66 48%,#0000 78%),radial-gradient(ellipse at 50% 40%,#0000 45%,#3a0009aa);animation:brasa 2.6s ease-in-out infinite}
+.tvo[data-c="3"] .amb{opacity:1;background:linear-gradient(#02121b,#043044 60%,#010a10)}.tvo[data-c="3"] .lakebg{opacity:0}
+@keyframes brasa{0%,100%{filter:brightness(1)}35%{filter:brightness(1.35)}50%{filter:brightness(.85)}70%{filter:brightness(1.2)}}
+.sig{position:absolute;left:50%;top:50%;width:112vh;height:112vh;margin:-56vh;opacity:0;animation:gira 90s linear infinite}.tvo[data-c="2"] .sig{opacity:.26}.tvo[data-c="r"] .sig{opacity:.12}@keyframes gira{to{transform:rotate(360deg)}}
+.onda{position:absolute;left:0;bottom:0;width:200%;height:30vh;opacity:0}.tvo[data-c="3"] .onda{opacity:1;animation:onda 14s linear infinite,sobe 6s ease-in-out infinite alternate}.onda.o1{fill:#0a5a74aa}.onda.o2{fill:#021a26e0;height:23vh}.tvo[data-c="3"] .onda.o2{animation-duration:9s,5s}
+@keyframes onda{to{left:-100%}}@keyframes sobe{from{bottom:-5vh}to{bottom:2vh}}
+.raios{position:absolute;inset:-20% -10%;opacity:0;background:repeating-linear-gradient(102deg,#0000 0 7vw,#7fe0ff14 9vw,#0000 13vw);-webkit-mask:linear-gradient(#000,#0000 75%);mask:linear-gradient(#000,#0000 75%)}.tvo[data-c="3"] .raios{opacity:1;animation:beam 9s ease-in-out infinite}
+.amb i{position:absolute;bottom:-3vh;width:calc(.7vh*var(--z));height:calc(.7vh*var(--z));border-radius:50%;opacity:0}.tvo[data-c="2"] .amb i,.tvo[data-c="r"] .amb i{background:#ff6a3c;box-shadow:0 0 1.4vh #ff2a1a;animation:fag linear infinite}.tvo[data-c="3"] .amb i{width:calc(1.5vh*var(--z));height:calc(1.5vh*var(--z));border:1px solid #9fe8ff88;animation:fag linear infinite}
+@keyframes fag{0%{transform:none;opacity:0}12%{opacity:.9}100%{transform:translate(4vw,-88vh);opacity:0}}
+.treva .stage>*,.treva .amb,.treva .strip{opacity:.045;transition:opacity .25s}.treme .stage{animation:trm .55s}@keyframes trm{0%,100%{transform:none}15%{transform:translate(-14px,8px)}30%{transform:translate(12px,-10px)}50%{transform:translate(-8px,-5px)}75%{transform:translate(5px,4px)}}
+.tvo[data-c="1"] .stage,.tvo[data-c="2"] .stage,.tvo[data-c="3"] .stage{padding:3vh 6vw 17vh}.st.cp .k{margin-bottom:1vh}.st.cp .gl{font-size:clamp(48px,min(10vw,17vh),170px)}.st.cp .tw{font-size:clamp(17px,min(2.1vw,3.7vh),40px)!important;line-height:1.4!important;max-width:54ch!important;margin:1.6vh auto 0!important;min-height:0!important}.st.cp .pw{margin-top:2.4vh!important;padding:1vh 2.4vw!important;font-size:clamp(36px,min(6vw,10vh),110px)!important;line-height:1.1!important}
+.ptt{font:400 clamp(30px,min(5vw,8.5vh),84px)/1.1 Anton,Impact,sans-serif;text-transform:uppercase;min-height:1.1em}
+.pwd{font:400 clamp(60px,min(13vw,26vh),240px)/1.05 Anton,Impact,sans-serif;color:#ffffff88;min-height:1.05em;letter-spacing:.03em;margin-top:2vh;overflow-wrap:anywhere}.pwd.bum{color:#ff2a45;text-shadow:0 0 60px #d0142c;animation:bum .5s cubic-bezier(.2,1.5,.4,1)}@keyframes bum{from{transform:scale(2.4);opacity:0}}
+.pls{min-height:17vh;margin-top:2vh;display:flex;gap:1vh 4vw;flex-wrap:wrap;justify-content:center;font:clamp(20px,2.5vw,42px)/1.3 "Special Elite",monospace}.pls div{animation:in .5s both}.pls b{color:#f2a93b;font-weight:400}.pls .S{flex:1 1 100%;color:#ff3a52;font-family:Anton,Impact,sans-serif;text-transform:uppercase}
+.cast.rol{margin-top:5vh}.cast.rol>div{--h:min(40vh,calc((90vw - 6vw)/7*1.31));filter:brightness(.28) saturate(.4);animation:none;transition:filter .12s,transform .12s;position:relative}.cast.rol>div.luz{filter:brightness(1.15) drop-shadow(0 0 4vh #fff8);transform:scale(1.07)}.cast.rol span{position:absolute;left:-6%;right:-6%;top:100%;margin-top:1.6vh;font:400 clamp(15px,1.7vw,30px)/1.1 Anton,Impact,sans-serif;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.achou{display:flex;gap:5vw;align-items:center;justify-content:center;text-align:left}.achou .ca{position:relative;height:min(64vh,46vw);aspect-ratio:200/262;flex:none;animation:bum .5s cubic-bezier(.2,1.4,.4,1);filter:drop-shadow(0 0 8vh #d0142c)}.achou .ca>svg{position:absolute;z-index:6;background:#0b0b0be8;border-radius:50%;padding:4%;right:-12%;bottom:-8%;width:38%;height:auto;filter:drop-shadow(0 6px 16px #000);animation:in 1s .6s both}
+.nmx{font:400 clamp(60px,min(10vw,20vh),190px)/1 Anton,Impact,sans-serif;text-transform:uppercase;color:#fff;text-shadow:0 0 50px #d0142c;overflow-wrap:anywhere;animation:flick 6s infinite}.achou p,.ver{font:600 clamp(18px,2.1vw,36px)/1.35 Inter,sans-serif;margin:1.6vh 0 0}.ver{min-height:2.7em}.ver b{font:400 1.3em Anton,Impact,sans-serif;text-transform:uppercase}.st .achou b.S,.ver b.S{color:#ff3a52}.st .achou b.L,.ver b.L{color:#f2a93b}
 .cast{display:flex;justify-content:center;gap:1vw;margin-top:1.6vh}
 .cast>div{--h:min(33vh,calc((90vw - 6vw)/7*1.31));height:var(--h);width:calc(var(--h)/1.31);flex:none;animation:deal .7s cubic-bezier(.2,1.2,.4,1) both}
 .st.rv2 .gl{font-size:clamp(34px,min(7vw,12vh),120px)!important}.st.rv2 .tm .v{font-size:clamp(50px,min(11vw,16vh),180px)!important}.st.rv2 .tm svg{height:clamp(30px,8vh,90px)!important;width:auto!important}.st.rv2 .tsc{margin-top:1vh!important}.st.rv2 .revl{margin-top:1.5vh!important}.st.rv2 .rv{font-size:clamp(16px,min(2.4vw,4.2vh),40px)!important;margin-top:1vh!important}.st.cs .k{display:none}.st.cs .gl{font-size:clamp(26px,7vh,72px)!important}
@@ -225,6 +244,7 @@ input.i,select.i,textarea.i{width:100%;min-height:44px;padding:8px 12px;backgrou
   <div class="beam"></div>
   <svg class="lakebg" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="lk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0309"/><stop offset=".5" stop-color="#070707"/><stop offset="1" stop-color="#000"/></linearGradient></defs><path d="M0 18 L28 6 L46 14 L70 2 L92 13 L118 4 L140 15 L170 5 L196 13 L222 1 L250 13 L276 6 L300 15 L326 3 L352 13 L378 5 L400 12 L400 20 L0 20Z" fill="#0b0b0b"/><rect y="20" width="400" height="80" fill="url(#lk)"/><g stroke="#d0142c" stroke-opacity=".35"><line x1="170" y1="30" x2="230" y2="30"/><line x1="140" y1="44" x2="260" y2="44" stroke-opacity=".2"/><line x1="110" y1="62" x2="290" y2="62" stroke-opacity=".12"/></g></svg>
   <div id="ghosts"></div>
+  <div class="amb" id="amb" aria-hidden="true"></div>
   <div class="vig"></div>
   <div class="stage"><div class="st" id="stage"></div></div>
   <div class="strip" id="strip" hidden></div><div class="dica" id="dica" hidden>Aperte de novo para a Revelação</div><div class="nov" id="nov" role="status" hidden></div>
@@ -236,13 +256,13 @@ input.i,select.i,textarea.i{width:100%;min-height:44px;padding:8px 12px;backgrou
 {
 const CARDS=[
 {n:'A Fotógrafa',r:'A',q:'A câmera não mente.',h:'Revelação',d:'Tire uma foto de alguém do seu time e mande ao Autor. Ele diz se a pessoa é mesmo do time.',u:'foto'},
-{n:'O Detetive Cansado',r:'A',q:'Já vi esse caso antes.',h:'Interrogatório',d:'Escolha uma pessoa. Ela tem que te contar a missão dela neste capítulo.'},
+{n:'O Detetive Cansado',r:'A',q:'Já vi esse caso antes.',h:'Interrogatório',d:'Investigue uma pessoa em segredo. Você descobre a missão dela, e ela fica sabendo que alguém a investigou.'},
 {n:'A Bibliotecária',r:'K',q:'Toda página tem um lugar.',h:'Página perdida',d:'O Autor te diz em qual cômodo há uma página escondida.'},
 {n:'O Mascarado Sem Nome',r:'K',q:'Ninguém lembra do meu rosto.',h:'Recusa',d:'Recuse um duelo sem dar ponto ao outro time.'},
 {n:'O Zelador do Lago',r:'Q',q:'A água sempre volta.',h:'Maré',d:'Num desempate, você ganha vantagem.'},
 {n:'O Relojoeiro',r:'Q',q:'Sempre falta um minuto.',h:'Hora extra',d:'Seu time pode lançar um duelo a mais neste capítulo.'},
 {n:'A Enfermeira',r:'J',q:'Uma erva verde resolve quase tudo.',h:'Erva verde',d:'Troque a sua missão deste capítulo por outra.',u:'troca'},
-{n:'O Escritor Fantasma',r:'J',q:'Eu escrevi o seu final.',h:'Palavra proibida',d:'Escolha uma palavra. Por 10 minutos, seu time ganha +1 quando o outro time a disser (máximo 3).'},
+{n:'O Escritor Fantasma',r:'J',q:'Eu escrevi o seu final.',h:'Palavra proibida',d:'Escolha uma palavra. Por 10 minutos, marque no celular quem do outro time a disser: +1 cada vez (máximo 3).'},
 {n:'O Vigia do Farol',r:'10',q:'Nada passa pela minha luz.',h:'Luz forte',d:'A próxima página que você achar vale +3 em vez de +2.'},
 {n:'A Sonâmbula',r:'10',q:'Eu vi isso num sonho.',h:'Sussurro',d:'Diga ao Autor quem você acha que é o Infiltrado do seu time. Ele responde "quente" ou "frio".'},
 {n:'O Pianista',r:'9',q:'Eu ouço o que ninguém toca.',h:'Intuição',d:'Peça ao Autor, pessoalmente, uma pista sobre o Infiltrado do seu time.',u:'pessoal'},
@@ -358,9 +378,9 @@ const realT=k=>SLOTS[k][2]==='i'?(SLOTS[k][1]==='L'?'S':'L'):SLOTS[k][1];
 const roleN={m:'Membro',v:'Vidente',i:'Infiltrado'};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const blank=()=>({n:8,names:{},log:[],duels:[],accs:[],votes:{L:null,S:null},hint:{L:false,S:false},ch:0,tv:'intro',habs:[],adv:{L:false,S:false},roll:null,arena:null,avisos:[],seen:{},plc:null,volta:null,vot:false,vt:{},capT:{},sl:null,msgs:[]});
+const blank=()=>({n:8,names:{},log:[],duels:[],accs:[],votes:{L:null,S:null},hint:{L:false,S:false},ch:0,tv:'intro',habs:[],adv:{L:false,S:false},roll:null,arena:null,avisos:[],seen:{},plc:null,volta:null,vot:false,vt:{},capT:{},sl:null,msgs:[],pals:[],rvs:0});
 const API='https://capitulo26.wikinerds22.workers.dev',SALA=new URLSearchParams(location.search).get('sala')==='teste'?'teste':'festa',CK='c26_autor_'+SALA;
-const LISTAS=['log','duels','accs','habs','avisos','msgs'],J=JSON.stringify,obj=x=>x&&typeof x==='object'&&!Array.isArray(x),cp=x=>JSON.parse(J(x));
+const LISTAS=['log','duels','accs','habs','avisos','msgs','pals'],J=JSON.stringify,obj=x=>x&&typeof x==='object'&&!Array.isArray(x),cp=x=>JSON.parse(J(x));
 function merge(B, N, C) {
   const R = { ...C };
   for (const q of new Set([...Object.keys(B), ...Object.keys(N)])) {
@@ -386,7 +406,7 @@ const digitando=()=>{const a=document.activeElement;return a&&a.dataset&&(a.data
 function liga(v){$('off').hidden=v;$('sync').textContent=v?'Conectado':'Sem conexão'}
 function recebe(srv,de){const novos=srv.log.filter(e=>e.type!=='x'&&!S.log.some(x=>x.id===e.id));
   S=Object.assign(blank(),merge(de||base,S,srv));base=Object.assign(blank(),cp(srv));guarda();liga(true);
-  if(novos.length){const e=novos[novos.length-1];$('res').className='res ok';$('res').textContent=`+${e.pts} ${TN[e.team]}: ${nm(e.k)} (${e.type==='a'?ART[e.a]:'missão do capítulo '+(e.c+1)})`}
+  if(novos.length){const e=novos[novos.length-1];$('res').className='res ok';$('res').textContent=`+${e.pts} ${TN[e.team]}: ${nm(e.k)} (${e.type==='a'?ART[e.a]:e.type==='p'?'palavra proibida':'missão do capítulo '+(e.c+1)})`}
   if(digitando()){board();avR();tvbR();if(!$('tvo').hidden)tvR()}else render()}
 const pede=(m,b)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);return fetch(API+'/autor?sala='+SALA,{method:m,body:b,headers:{Authorization:'Bearer '+senha},signal:c.signal}).then(async r=>{if(r.status===401){entra('Senha errada. Tente de novo.');throw 0}if(!r.ok)throw 0;return r.json()}).finally(()=>clearTimeout(t))};
 async function envia(){if(voo||!senha||J(S)===J(base))return;voo=true;const foi=cp(S),b=cp(base);try{const srv=await pede('POST',J({base:b,next:foi}));recebe(srv,foi)}catch(e){liga(false);setTimeout(envia,4000);return}finally{voo=false}envia()}
@@ -399,26 +419,32 @@ setInterval(()=>{if(!ws||ws.readyState!==1)busca()},5000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)busca()});
 function entra(m){senha='';if(m)$('lp').textContent=m;$('login').hidden=false;$('ls').focus()}
 $('lf').addEventListener('submit',async e=>{e.preventDefault();senha=$('ls').value.trim();try{const s=await pede('GET');try{localStorage.setItem('c26_senha',senha)}catch(x){}$('login').hidden=true;recebe(s);abreWs()}catch(x){if(senha)$('lp').textContent='Não consegui conectar. Verifique a internet.'}});
-const AV={duelo:(k,a)=>`<b>Duelo!</b> ${esc(nm(k))} desafiou ${a.r>=0?esc(nm(a.r)):'o outro time'}. Marque o vencedor em Duelos.`,acusa:k=>`<b>Acusação!</b> ${esc(nm(k))} acha que descobriu o Vidente. Resolva em Duelos.`,hab:(k,a)=>`<b>${CARDS[k].h}</b> · ${esc(nm(k))} (${CARDS[k].n}). ${a.r>=0?`Escolheu <b>${esc(nm(a.r))}</b>. `:''}${a.x?`Palavra: <b>${esc(a.x)}</b>. `:''}${esc(tip(k))}`};
+const AV={duelo:(k,a)=>`<b>Duelo!</b> ${esc(nm(k))} desafiou ${a.r>=0?esc(nm(a.r)):'o outro time'}. Marque o vencedor em Duelos.`,acusa:k=>`<b>Acusação!</b> ${esc(nm(k))} acha que descobriu o Vidente. Resolva em Duelos.`,hab:(k,a)=>`<b>${CARDS[k].h}</b> · ${esc(nm(k))} (${CARDS[k].n}). ${a.r>=0?`Escolheu <b>${esc(nm(a.r))}</b>. `:''}${a.x?`Palavra: <b>${esc(a.x)}</b>. `:''}${a.auto?'<b style="color:var(--ok)">O jogo já entregou a missão.</b>':esc(tip(k))}`,pal:(k,a)=>{const h=S.habs.find(x=>x.k===7);return `<b>Palavra proibida</b> · ${esc(nm(k))} diz que <b>${esc(nm(a.r))}</b> falou "${esc(h&&h.x||'?')}" às ${hm(a.p)}.`}};
+const hm=t=>new Date(t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}).replace(':','h');
 function manda(k,h,t,hab){t=String(t).trim().slice(0,300);if(!t)return false;S.msgs.push({id:Date.now(),k,h,t,...(hab?{hab:1}:{})});return true}
 const CERTO=a=>a.k===9&&a.r>=0?(a.r===inf('S')?'Quente':'Frio'):'';
 const RESP={0:[['É do time','A pessoa da foto é mesmo do seu time.'],['Não é do time','A pessoa da foto NÃO é do seu time.']],9:[['Quente','Quente.'],['Frio','Frio.']]};
-function respR(a){if(a.tipo!=='hab')return'';if(RESP[a.k])return RESP[a.k].map((x,i)=>`<button class="b s ${CERTO(a)===x[0]?'p':''}" data-rq="${a.id}" data-i="${i}">${x[0]}</button>`).join('');
+function respR(a){if(a.tipo==='pal')return `<button class="b s p" data-pl="${a.id}" data-ok="1">Vale +1</button><button class="b s" data-pl="${a.id}">Não vale</button>`;if(a.tipo!=='hab')return'';if(RESP[a.k])return RESP[a.k].map((x,i)=>`<button class="b s ${CERTO(a)===x[0]?'p':''}" data-rq="${a.id}" data-i="${i}">${x[0]}</button>`).join('');
   return a.k===2?`<form class="rf" data-rf="${a.id}"><input class="i" data-ri="${a.id}" maxlength="120" placeholder="Onde está? Ex.: na cozinha" aria-label="Onde está a página"><button class="b s p">Responder</button></form>`:''}
-let avH='';function avR(){const h=S.avisos.map(a=>`<div class="av"><span>${AV[a.tipo]?AV[a.tipo](a.k,a):''}</span>${respR(a)}${a.tipo==='hab'?'':'<button class="b s" data-irdue>Abrir Duelos</button>'}<button class="b s" data-av0="${a.id}">Feito</button></div>`).join('');
+let avH='';function avR(){const h=S.avisos.map(a=>`<div class="av"><span>${AV[a.tipo]?AV[a.tipo](a.k,a):''}</span>${respR(a)}${a.tipo==='hab'||a.tipo==='pal'?'':'<button class="b s" data-irdue>Abrir Duelos</button>'}${a.tipo==='pal'?'':`<button class="b s" data-av0="${a.id}">Feito</button>`}</div>`).join('');
   if(h===avH)return;avH=h;const v={},f=document.activeElement,q=f&&f.dataset?f.dataset.ri:0;document.querySelectorAll('[data-ri]').forEach(x=>{v[x.dataset.ri]=x.value});$('avs').innerHTML=h;
   document.querySelectorAll('[data-ri]').forEach(x=>{x.value=v[x.dataset.ri]||'';if(q===x.dataset.ri)x.focus()})}
 $('avs').addEventListener('submit',e=>{e.preventDefault();const id=e.target.dataset.rf,a=find(S.avisos,id),t=e.target.querySelector('input').value.trim();if(!a||!t)return;manda(a.k,CARDS[a.k].h,'Procure a página aqui: '+t,1);S.avisos=S.avisos.filter(x=>x!==a);save()});
-$('avs').addEventListener('click',e=>{const d=e.target.dataset;if(!d.rq)return;const a=find(S.avisos,d.rq);if(!a)return;manda(a.k,CARDS[a.k].h,RESP[a.k][d.i][1],1);S.avisos=S.avisos.filter(x=>x!==a);save()});
+$('avs').addEventListener('click',e=>{const d=e.target.dataset;if(d.pl){const a=find(S.avisos,d.pl),p=a&&find(S.pals,a.p);if(!a)return;if(p)p.ok=!!d.ok;if(d.ok)S.log.push({id:Date.now(),type:'p',k:7,r:a.r,team:'S',pts:1});S.avisos=S.avisos.filter(x=>x!==a);save();return}if(!d.rq)return;const a=find(S.avisos,d.rq);if(!a)return;manda(a.k,CARDS[a.k].h,RESP[a.k][d.i][1],1);S.avisos=S.avisos.filter(x=>x!==a);save()});
 let mD={k:'',t:''};
-const recado=()=>`<h3>Mensagem secreta</h3><p class="note">Aparece só no celular da pessoa, dentro do jogo. Boa para dar a pista do Vidente.</p><form id="mF" style="display:grid;gap:8px;margin-bottom:22px"><select class="i" id="mK" aria-label="Para quem"><option value="">Para quem?</option>${SLOTS.map((_,i)=>i).filter(i=>S.seen[i]).map(i=>`<option value="${i}" ${mD.k===String(i)?'selected':''}>${esc(nm(i))}</option>`).join('')}</select><input class="i" id="mT" maxlength="300" placeholder="Escreva a mensagem" aria-label="Mensagem" value="${esc(mD.t)}"><button class="b p">Enviar</button></form>${S.msgs.length?`<p class="note">Últimas enviadas</p>${S.msgs.slice(-6).reverse().map(m=>`<div class="li"><span class="t"><b>${esc(nm(m.k))}</b> · ${m.l?'<span style="color:var(--ok)">leu</span>':'ainda não leu'}<br>${esc(m.t)}</span></div>`).join('')}`:''}`;
+const recado=()=>`<h3>Mensagem secreta</h3><p class="note">Aparece só no celular da pessoa, dentro do jogo. Boa para dar a pista do Vidente.</p><form id="mF" style="display:grid;gap:8px;margin-bottom:22px"><select class="i" id="mK" aria-label="Para quem"><option value="">Para quem?</option>${SLOTS.map((_,i)=>i).filter(i=>S.seen[i]).map(i=>`<option value="${i}" ${mD.k===String(i)?'selected':''}>${esc(nm(i))}</option>`).join('')}</select><input class="i" id="mT" maxlength="300" placeholder="Escreva a mensagem" aria-label="Mensagem" value="${esc(mD.t)}"><button class="b p">Enviar</button></form>${S.msgs.length?`<p class="note">Últimas enviadas</p>${S.msgs.slice(-6).reverse().map(m=>`<div class="li"><span class="t"><b>${esc(nm(m.k))}</b> · ${m.l?'<span style="color:var(--ok)">leu</span>':'ainda não leu'}<br>${esc(m.t)}${m.mi>=0?' '+esc(M[m.mi]):''}</span></div>`).join('')}`:''}`;
 $('pane').addEventListener('input',e=>{if(e.target.id==='mT')mD.t=e.target.value;if(e.target.id==='mK')mD.k=e.target.value});
 $('pane').addEventListener('submit',e=>{if(e.target.id!=='mF')return;e.preventDefault();if(mD.k===''||!mD.t.trim())return;manda(+mD.k,'Recado do Autor',mD.t);mD={k:'',t:''};document.activeElement.blur();save()});
 $('avs').addEventListener('click',e=>{const d=e.target.dataset;if(d.av0){S.avisos=S.avisos.filter(x=>String(x.id)!==d.av0);save()}else if('irdue' in d){tab='due';render();$('pane').scrollIntoView({behavior:'smooth'})}});
-let revC=0;function tvbR(){$('tvb').innerHTML=TVS.map(([id,n])=>`<button class="b s ${S.tv===id?'on':''}" data-tvs="${id}">${id==='rev'&&revC?'Confirmar Revelação?':n}</button>`).join('')}
+let revC=0;function tvbR(){$('rvb').innerHTML=S.tv==='rev'?rvBt():'';$('tvb').innerHTML=TVS.map(([id,n])=>`<button class="b s ${S.tv===id?'on':''}" data-tvs="${id}">${id==='rev'&&revC?'Confirmar Revelação?':n}</button>`).join('')}
 $('tvb').addEventListener('click',e=>{const t=e.target.dataset.tvs;if(!t)return;if(t==='rev'&&!revC&&S.tv!=='rev'){revC=setTimeout(()=>{revC=0;tvbR()},4000);tvbR();return}clearTimeout(revC);revC=0;trocaTv(t)});
+const RVN={abre:'A última página',pal:'Palavra proibida',L:'Infiltrado das Lanternas',S:'Infiltrado da Seita',fim:'Quem venceu'};
+const RVS=()=>['abre',...(S.habs.some(h=>h.k===7&&h.x)?['pal']:[]),'L','S','fim'];
+const rvBt=()=>{const P=RVS(),i=Math.min(S.rvs||0,P.length-1);return `<span style="flex:1 1 100%;font-size:14px">Revelação ${i+1} de ${P.length}: <b>${RVN[P[i]]}</b></span>${i<P.length-1?`<button class="b p" data-rv="1">Revelar: ${RVN[P[i+1]]}</button>`:''}${i?'<button class="b s" data-rv="-1">Voltar</button>':''}`};
+function andaRev(d){if(d>0&&rvBusy&&!$('tvo').hidden)return;const n=Math.max(0,Math.min(RVS().length-1,(S.rvs||0)+d));if(n===S.rvs)return;S.rvs=n;save()}
+$('rvb').addEventListener('click',e=>{if(e.target.dataset.rv)andaRev(+e.target.dataset.rv)});
 const SLD=['intro','regras','elenco','c1','r1','c2','r2','c3','r3','vot','rev'];
-function trocaTv(t){if(t==='placar'||/^[cr]\d$/.test(t))S.plc=score();if(/^c\d$/.test(t)&&!S.capT[t[1]])S.capT={...S.capT,[t[1]]:Date.now()};if(t==='vot')S.vot=true;if(t==='rev'&&S.vot)apura();if(t!=='duelo'&&t!=='d20')S.volta=null;if(SLD.includes(t))S.sl=t;S.tv=t;save()}
+function trocaTv(t){if(t==='placar'||/^[cr]\d$/.test(t))S.plc=score();if(/^c\d$/.test(t)&&!S.capT[t[1]])S.capT={...S.capT,[t[1]]:Date.now()};if(t==='vot')S.vot=true;if(t==='rev'&&S.vot)apura();if(t==='rev'&&S.tv!=='rev')S.rvs=0;if(t!=='duelo'&&t!=='d20')S.volta=null;if(SLD.includes(t))S.sl=t;S.tv=t;save()}
 const doTime=t=>SLOTS.map((_,i)=>i).filter(i=>SLOTS[i][1]===t&&S.seen[i]);
 const votam=t=>{const a=doTime(t);return a.length>1?a:[]};
 const urna=t=>{const c={};doTime(t).forEach(i=>{const v=S.vt[i];if(v!==undefined)c[v]=(c[v]||0)+1});return Object.entries(c).map(([k,n])=>({k:+k,n})).sort((a,b)=>b.n-a.n)};
@@ -441,7 +467,7 @@ function score(){
 const inf=t=>t==='L'?4:5;
 const hoje=k=>k<S.n;
 function tip(k){const men=hoje(12)?` Se for sobre ${nm(12)} (Mentiroso), responda ao contrário.`:'';
-  return[`Infiltrado das Lanternas: ${nm(4)}.${men}`,`A pessoa escolhida conta a missão.${hoje(12)?` Se escolher ${nm(12)} (Mentiroso), quem conta a própria missão é o Detetive.`:''}`,`Ainda escondidas: ${ART.filter((_,i)=>!S.log.some(e=>e.type==='a'&&e.a===i)).join(', ')||'nenhuma'}.`,'No duelo recusado, toque em "Recusou com carta": ninguém pontua.','Ao registrar, a vantagem das Lanternas liga sozinha para o próximo d20.','Aceite um segundo duelo da Seita neste capítulo.','A missão dela troca sozinha na página e no painel.','Use o +1 da Seita no placar, até 3 vezes.','A próxima página dele já entra valendo +3.',`Infiltrado da Seita: ${nm(5)}. Acertou = "quente", errou = "frio".`,`Infiltrado das Lanternas: ${nm(4)}. Dê uma pista sobre alguém.${men}`,`Infiltrado da Seita: ${nm(5)}. Dê uma pista sobre alguém.`,'Sempre ativa: sobre ele, você responde ao contrário.','No próximo duelo da Seita, ela escolhe o jogo.'][k]}
+  return[`Infiltrado das Lanternas: ${nm(4)}.${men}`,`A pessoa escolhida conta a missão.${hoje(12)?` Se escolher ${nm(12)} (Mentiroso), quem conta a própria missão é o Detetive.`:''}`,`Ainda escondidas: ${ART.filter((_,i)=>!S.log.some(e=>e.type==='a'&&e.a===i)).join(', ')||'nenhuma'}.`,'No duelo recusado, toque em "Recusou com carta": ninguém pontua.','Ao registrar, a vantagem das Lanternas liga sozinha para o próximo d20.','Aceite um segundo duelo da Seita neste capítulo.','A missão dela troca sozinha na página e no painel.','Vale por 10 minutos. Cada marcação chega aqui para você conferir.','A próxima página dele já entra valendo +3.',`Infiltrado da Seita: ${nm(5)}. Acertou = "quente", errou = "frio".`,`Infiltrado das Lanternas: ${nm(4)}. Dê uma pista sobre alguém.${men}`,`Infiltrado da Seita: ${nm(5)}. Dê uma pista sobre alguém.`,'Sempre ativa: sobre ele, você responde ao contrário.','No próximo duelo da Seita, ela escolhe o jogo.'][k]}
 const rnd=()=>{const a=new Uint32Array(1);do crypto.getRandomValues(a);while(a[0]>=4294967280);return a[0]%20+1};
 function roll(){const A={...S.adv};let L,Z;do{L=A.L?[rnd(),rnd()]:[rnd()];Z=A.S?[rnd(),rnd()]:[rnd()]}while(Math.max(...L)===Math.max(...Z));
   S.roll={id:Date.now(),L,S:Z,win:Math.max(...L)>Math.max(...Z)?'L':'S'};S.adv={L:false,S:false};praDuelo('d20');save()}
@@ -456,6 +482,7 @@ function parse(txt){
   if(k<0)return{ok:false,m:'Não achei um código de jogador na mensagem.'};
   S.n=Math.max(S.n,k+1);
   const vt=SLOTS[k][1],rt=realT(k),who=nm(k);
+  if(tok.includes('PAL')&&k===7){const v=tok.find(x=>/^V\d{1,2}$/.test(x)),i=v?+v.slice(1)-1:-1;if(i<0||i>13)return{ok:false,m:'Faltou dizer quem falou a palavra.'};const p=Date.now();S.pals.push({id:p,r:i,ok:null});S.avisos.push({id:p+1,tipo:'pal',k,r:i,p});return{ok:true,m:'Palavra marcada. Confira no aviso.'}}
   if(tok.includes('DUELO')){if(S.duels.some(d=>!d.res))return{ok:false,m:'Já tem um duelo em aberto.'};{const v=tok.find(x=>/^V\d{1,2}$/.test(x)),i=v?+v.slice(1)-1:-1;novoDuelo(vt,k,i>=0&&i<14&&SLOTS[i][1]!==vt?i:-1)}return{ok:true,m:'Duelo lançado por '+TN[vt]+' ('+who+'). A luta já está na TV; marque o vencedor na aba Duelos.'}}
   if(tok.includes('ACUSA')){
     if(SLOTS[k][2]!=='i')return{ok:false,m:who+' não é Infiltrado; acusação não vale.'};
@@ -510,7 +537,7 @@ function pane(){
     h='<h3>Registro</h3><p class="note">Tudo que entrou no placar. Errou? Desfaça.</p>';
     const L=[...S.log].reverse();
     if(!L.length)h+='<p class="muted">Nada registrado ainda.</p>';
-    L.forEach(e=>{const d=e.type==='m'?`${esc(nm(e.k))} · missão cap. ${e.c+1}: ${esc(M[e.mi??mid(e.k,e.c)])}`:e.type==='i'?`${esc(nm(e.k))} · secreta: ${esc(IM[imid(e.k,e.c)])}`:e.type==='a'?`${esc(nm(e.k))} · ${esc(ART[e.a])}`:'Ajuste manual';
+    L.forEach(e=>{const d=e.type==='m'?`${esc(nm(e.k))} · missão cap. ${e.c+1}: ${esc(M[e.mi??mid(e.k,e.c)])}`:e.type==='i'?`${esc(nm(e.k))} · secreta: ${esc(IM[imid(e.k,e.c)])}`:e.type==='a'?`${esc(nm(e.k))} · ${esc(ART[e.a])}`:e.type==='p'?`${esc(nm(e.r))} disse a palavra proibida`:'Ajuste manual';
       h+=`<div class="li"><span class="t"><b class="${e.team}">${e.pts>0?'+':''}${e.pts} ${TN[e.team]}</b><br>${d}</span><span class="bt"><button class="b s" data-undo="${e.id}">Desfazer</button></span></div>`});
   }
   if(tab==='car'){
@@ -585,10 +612,10 @@ const GW=['Escuridão','Ritual','Lanterna','Máscara','Lago','Manuscrito'];
 let vistos=null,fila=[],novT=0;
 const AO_VIVO=['intro','regras','elenco','c1','c2','c3','r1','r2','r3','placar'];
 function tvX(){
-  const e=[...S.log.filter(x=>x.type!=='x'),...S.habs.map(h=>({id:h.id,type:'h'})),...S.msgs.filter(m=>m.hab).map(m=>({id:m.id,type:'r'}))];
+  const e=[...S.log.filter(x=>x.type!=='x'&&x.type!=='p'),...S.pals.map(m=>({id:m.id,type:'w'})),...S.habs.map(h=>({id:h.id,type:'h'})),...S.msgs.filter(m=>m.hab).map(m=>({id:m.id,type:'r'}))];
   if(!vistos)vistos=new Set(e.map(x=>x.id));
   else for(const x of e)if(!vistos.has(x.id)){vistos.add(x.id);const n=8-S.log.filter(y=>y.type==='a').length;
-    fila.push(x.type==='a'?['qr','Página encontrada',ART[x.a]+(n>1?`. Faltam ${n}.`:n?'. Falta só uma!':'. Era a última!')]:x.type==='r'?['msg','O Autor respondeu','Alguém tem um segredo no celular.']:x.type==='h'?['card','Habilidade usada','Alguém virou o jogo.']:['msg','Missão cumprida','Alguém está um passo à frente.'])}
+    fila.push(x.type==='a'?['qr','Página encontrada',ART[x.a]+(n>1?`. Faltam ${n}.`:n?'. Falta só uma!':'. Era a última!')]:x.type==='w'?['mask','Palavra proibida',`Alguém a sussurrou às ${hm(x.id)}.`]:x.type==='r'?['msg','O Autor respondeu','Alguém tem um segredo no celular.']:x.type==='h'?['card','Habilidade usada','Alguém virou o jogo.']:['msg','Missão cumprida','Alguém está um passo à frente.'])}
   if(fila.length>5)fila=fila.slice(-5);
   const s=$('strip'),cap=/^c\d$/.test(S.tv);s.hidden=!cap;
   if(cap){const p=S.plc||{L:0,S:0},mi=S.log.filter(x=>x.type==='m'||x.type==='i').length,pg=S.log.filter(x=>x.type==='a').length;
@@ -640,13 +667,52 @@ function duR(s){
 function typeOut(el,txt){clearInterval(twT);if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=txt;return}let i=0;el.textContent='';twT=setInterval(()=>{el.textContent=txt.slice(0,++i);if(i>=txt.length)clearInterval(twT)},38)}
 const gl=(t,cls='')=>`<span class="gl ${cls}" data-t="${esc(t)}">${esc(t)}</span>`;
 function teams(p){const lead=p.L===p.S?'':(p.L>p.S?'L':'S');return `<div class="tsc">${['L','S'].map((t,ix)=>`${ix?'<div class="vs">VS</div>':''}<div class="tm ${t} ${lead===t?'lead':''}"><svg viewBox="0 0 36 36">${IC[t==='L'?'lantern':'smask']}</svg><div class="n">${TN[t]}</div><div class="v">${p[t]}</div></div>`).join('')}</div>`}
+const SOM=(()=>{let c,m,mudo=false,dr=null,hb=0;
+  const on=()=>{try{c=c||new (window.AudioContext||window.webkitAudioContext)();if(c.state==='suspended')c.resume();if(!m){const k=c.createDynamicsCompressor();m=c.createGain();m.gain.value=mudo?0:.9;m.connect(k);k.connect(c.destination)}}catch(e){}};
+  const nota=(f,d,tp,v,f2,at=0)=>{if(!m)return;const t=c.currentTime+at,o=c.createOscillator(),g=c.createGain();o.type=tp;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(m);o.start(t);o.stop(t+d+.05)};
+  const ruido=(d,v,f)=>{if(!m)return;const n=c.sampleRate*d|0,b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n)**2;const s=c.createBufferSource(),q=c.createBiquadFilter(),g=c.createGain();s.buffer=b;q.type='lowpass';q.frequency.value=f;g.gain.value=v;s.connect(q);q.connect(g);g.connect(m);s.start()};
+  const bate=()=>{nota(62,.2,'sine',.9,36);nota(54,.24,'sine',.6,32,.24)};
+  return{on,mudo:()=>mudo,muda(){mudo=!mudo;on();if(m)m.gain.value=mudo?0:.9},bate,
+    tique:(v=1)=>{nota(1250,.05,'square',.09*v,700);nota(95,.09,'sine',.5*v,50)},
+    hit:(v=1)=>{nota(78,1.9,'sine',.95*v,26);ruido(.7,.7*v,900);[196,207.7,277.2,293.7,415.3].forEach(f=>nota(f,1.3,'sawtooth',.085*v,f*.97))},
+    coro(ms){clearInterval(hb);if(ms){bate();hb=setInterval(bate,ms)}},
+    drone(l){if(!m)return;if(dr){const d=dr;dr=null;d.g.gain.cancelScheduledValues(c.currentTime);d.g.gain.setTargetAtTime(0,c.currentTime,.25);setTimeout(()=>d.o.forEach(o=>o.stop()),1500)}
+      if(l){const g=c.createGain(),q=c.createBiquadFilter();q.type='lowpass';q.frequency.value=190;g.gain.value=0;g.gain.setTargetAtTime(.2,c.currentTime,2);q.connect(g);g.connect(m);const o=[41.2,43.7,61.7].map(f=>{const x=c.createOscillator();x.type='sawtooth';x.frequency.value=f;x.connect(q);x.start();return x});dr={g,o}}}}})();
+let rvK=null,rvBusy=false,rvP='',rvTs=[];
+const dep=(ms,f)=>rvTs.push(setTimeout(f,ms));
+function paraRv(){rvTs.forEach(clearTimeout);rvTs=[];rvBusy=false;SOM.coro(0);SOM.drone(0);$('tvo').classList.remove('treva')}
+const clarao=()=>{const f=$('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');SOM.hit();$('tvo').classList.remove('treme');void $('tvo').offsetWidth;$('tvo').classList.add('treme')};
+function placarFim(s,p){const w=p.L===p.S?'Empate na escuridão':p.L>p.S?'As Lanternas venceram':'O ritual se completou';s.innerHTML=`<div class="k">Fim do manuscrito</div>${gl(w)}${teams(p)}`}
+function revR(s,mudou){const P=RVS(),id=P[Math.min(S.rvs||0,P.length-1)],p=score();
+  if(!mudou&&rvK===id){if(id==='fim'&&!rvBusy&&J(p)!==rvP){rvP=J(p);placarFim(s,p)}return}
+  paraRv();rvK=id;rvBusy=true;SOM.drone(1);
+  if(id==='abre'){SOM.coro(1500);s.innerHTML=`<div class="k">Revelação</div>${gl('A última página')}<div class="tw" id="tw"></div>`;clarao();dep(1200,()=>typeOut($('tw'),'O manuscrito terminou de ser escrito. Dois rostos nesta sala nunca foram de quem vocês pensavam. Ninguém sai antes do fim.'));dep(4500,()=>{rvBusy=false});return}
+  if(id==='pal'){const h=S.habs.find(x=>x.k===7&&x.x),w=(h?h.x:'').toUpperCase(),q=S.pals.filter(x=>x.ok),A='ABCDEFGHIJKLMNOPRSTUVXZ';
+    s.innerHTML=`<div class="k">Entre vocês, a Seita escondeu</div><div class="ptt">A palavra proibida era</div><div class="pwd" id="pwd"></div><div class="pls" id="pls"></div>`;SOM.coro(1000);
+    let n=0;const T=26,mix=()=>{const c=n/T*w.length;$('pwd').textContent=[...w].map((x,i)=>x===' '||(i<c-1&&n>T*.6)?x:A[Math.random()*A.length|0]).join('');SOM.tique(.5);if(++n<T)dep(90+n*7,mix);else{$('pwd').textContent='';SOM.coro(0);dep(900,()=>{$('pwd').textContent=w;$('pwd').classList.add('bum');clarao();
+      if(!q.length)dep(1500,()=>{$('pls').innerHTML='<div>Ninguém caiu na armadilha.</div>';rvBusy=false});
+      else{q.forEach((x,i)=>dep(1600+i*1100,()=>{$('pls').insertAdjacentHTML('beforeend',`<div><b>${hm(x.id)}</b> ${esc(nm(x.r))}</div>`);SOM.tique(1.4)}));dep(1900+q.length*1100,()=>{$('pls').insertAdjacentHTML('beforeend',`<div class="S">+${q.length} para a Seita</div>`);rvBusy=false})}})}};dep(1300,mix);return}
+  if(id==='L'||id==='S'){const alvo=inf(id),a=doTime(id);if(!a.includes(alvo))a.push(alvo);a.sort((x,y)=>x-y);
+    s.innerHTML=`<div class="k">${id==='L'?'Entre as Lanternas':'Entre as Máscaras'}</div><div class="ptt" id="ptt">Alguém nunca foi um de vocês</div><div class="cast rol" id="rol">${a.map(k=>`<div data-k="${k}">${cardFront(k,false)}<span>${esc(nm(k))}</span></div>`).join('')}</div><div class="vere" id="vere"></div>`;SOM.coro(1100);
+    const el=[...$('rol').children];let n=0,at=-1;const T=a.length>1?24:4,gira=()=>{let x;do x=Math.random()*el.length|0;while(el.length>1&&x===at);at=x;el.forEach((e,i)=>e.classList.toggle('luz',i===x));SOM.tique(.7+n/T*.7);if(++n<T)dep(80+Math.pow(n/T,3)*620,gira);
+      else dep(750,()=>{el.forEach(e=>e.classList.remove('luz'));$('tvo').classList.add('treva');$('ptt').textContent='';SOM.coro(520);dep(2700,()=>{SOM.coro(0);SOM.drone(0);dep(650,()=>{
+        $('tvo').classList.remove('treva');const rt=id==='L'?'S':'L',v=(urna(id).find(y=>y.k===alvo)||{}).n||0,r=S.votes[id];
+        s.innerHTML=`<div class="achou"><div class="ca">${cardFront(alvo,false)}<svg viewBox="0 0 36 36">${IC.mask}</svg></div><div><div class="k">O Infiltrado ${id==='L'?'das Lanternas':'da Seita'} era</div><div class="nmx">${esc(nm(alvo))}</div><p>Sempre foi ${rt==='S'?'da <b class="S">Seita das Máscaras</b>':'das <b class="L">Lanternas</b>'}.</p><div class="ver" id="ver"></div></div></div>`;clarao();
+        dep(2200,()=>{$('ver').innerHTML=r==='ok'?`<b class="L">Desmascarado</b>${v?` com ${v} ${v===1?'voto':'votos'}`:''}. +3 para o time.`:r==='no'?'<b class="S">Mestre da Escuridão</b>. O time apontou a pessoa errada.':'O time não chegou a um nome.';SOM.hit(.45);rvBusy=false})})})})};dep(2000,gira);return}
+  rvP=J(p);SOM.coro(700);s.innerHTML=`<div class="k">Quem escreveu o final?</div>${gl('Placar final')}${teams({L:0,S:0})}`;
+  const vs=s.querySelectorAll('.tm .v'),ord=[...s.querySelectorAll('.tm')].map(e=>e.classList.contains('L')?'L':'S');let n=0;const T=22,conta=()=>{n++;vs.forEach((e,i)=>{e.textContent=Math.round(p[ord[i]]*n/T)});SOM.tique(.8);if(n<T)dep(70+Math.pow(n/T,3)*330,conta);else{SOM.coro(0);SOM.drone(0);dep(1300,()=>{placarFim(s,score());rvP=J(score());clarao();rvBusy=false})}};dep(1800,conta);
+}
+$('amb').innerHTML=`<svg class="sig" viewBox="-100 -100 200 200"><g fill="none" stroke="#ff2a45" stroke-width=".8"><circle r="96"/><circle r="88" stroke-dasharray="3 5"/><circle r="60"/><circle r="24"/>${[0,1,2,3,4,5,6].map(i=>{const p=x=>{const a=x*Math.PI*2/7-Math.PI/2;return[Math.cos(a)*88,Math.sin(a)*88].map(z=>z.toFixed(1)).join(' ')};return `<path d="M${p(i)}L${p(i+3)}"/>`}).join('')}</g></svg><div class="raios"></div><svg class="onda o1" viewBox="0 0 800 100" preserveAspectRatio="none"><path d="M0 30Q50 5 100 30T200 30T300 30T400 30T500 30T600 30T700 30T800 30V100H0Z"/></svg><svg class="onda o2" viewBox="0 0 800 100" preserveAspectRatio="none"><path d="M0 30Q50 55 100 30T200 30T300 30T400 30T500 30T600 30T700 30T800 30V100H0Z"/></svg>${Array.from({length:18},(_,i)=>`<i style="left:${(i*37+9)%100}%;animation-duration:${6+i%5*1.7}s;animation-delay:${-(i*1.3)%9}s;--z:${.5+i%4*.35}"></i>`).join('')}`;
 function tvR(){
-  const s=$('stage'),v=S.tv,p=v==='placar'?(S.plc||score()):score(),changed=v!==lastTv;s.className='st'+(v==='duelo'?' du':'')+(v==='elenco'?' cs':'')+(v==='d20'?' dd':'')+(v==='regras'?' rg':'')+(v==='rev'?' rv2':'');
+  const s=$('stage'),v=S.tv,p=v==='placar'?(S.plc||score()):score(),changed=v!==lastTv;s.className='st'+(v==='duelo'?' du':'')+(v==='elenco'?' cs':'')+(v==='d20'?' dd':'')+(v==='regras'?' rg':'')+(v==='rev'?' rv2':'')+(/^c[1-3]$/.test(v)?' cp':'');
+  $('tvo').dataset.c=v==='rev'?'r':/^[cr][1-3]$/.test(v)?v[1]:'';if(v!=='rev'&&rvK){paraRv();rvK=null}
   tvX();
   if(v!=='duelo'){clearInterval(fightT);clearTimeout(volT);duKey=null}
   else{D20.stop();rolling=false;const d=find(S.duels,S.arena)||S.duels[S.duels.length-1],ky=d?d.id+'|'+d.res:'-';if(changed||ky!==duKey){lastTv=v;duKey=ky;const f=$('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');duR(s)}ctlR();return}
   if(v!=='d20'){D20.stop();rolling=false}
   else{const nova=S.roll&&S.roll.id!==seen;if(nova||changed){lastTv=v;seen=S.roll?S.roll.id:null;rolling=!!nova;d20R(s,nova?S.roll:null)}ctlR();return}
+  if(v==='rev'){const c=changed;lastTv=v;revR(s,c);ctlR();return}if(rvK){paraRv();rvK=null}
+  if(changed&&/^c[1-3]$/.test(v))SOM.hit(.7);
   const pk=J([p,S.votes,S.names]);if(!changed&&(v!=='placar'&&v!=='rev'||pk===tvR.pk)){ctlR();return}tvR.pk=pk;
   if(v==='elenco'){s.innerHTML=`<div class="k">Personagens desta noite</div>${gl('Elenco')}${['L','S'].map((t,l)=>`<div class="cast">${CARDS.map((_,k)=>k).filter(k=>k<S.n&&SLOTS[k][1]===t).map((k,i)=>`<div style="animation-delay:${.3+(l*7+i)*.13}s">${cardFront(k,false)}</div>`).join('')}</div>`).join('')}`}
   if(changed){lastTv=v;const f=$('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
@@ -658,22 +724,20 @@ function tvR(){
     s.innerHTML=`<div class="k">Fim do capítulo ${n} · ${CH[n-1]}</div>${gl('O que aconteceu')}<div class="rec">${N.map((x,i)=>`<div style="animation-delay:${.5+i*.45}s"><svg viewBox="0 0 36 36">${IC[x[0]]}</svg><b>${x[1]}</b><span>${x[1]===1?x[2]:x[3]}</span></div>`).join('')}</div><div class="par"><span class="L">Lanternas <b>${q.L}</b></span><span class="S"><b>${q.S}</b> Seita</span></div>`}
   if(v==='vot'){s.innerHTML=`<div class="k">Votação aberta</div>${gl('O julgamento')}<p class="vp">Abra o jogo no celular e vote em quem é o Infiltrado <b>do seu próprio time</b>.</p><div class="urn">${['L','S'].map(t=>`<div class="${t}"><span>${TN[t]}</span><b id="v${t}">0/0</b><div class="t"><i id="b${t}"></i></div><small id="f${t}v"></small></div>`).join('')}</div>`;tvX()}
   if(v==='placar'){const mx=Math.max(1,p.L,p.S);s.innerHTML=`<div class="k">O manuscrito até agora</div>${gl('Placar')}${teams(p)}<div class="bars">${['L','S'].map(t=>`<div class="t"><i style="width:${Math.max(0,p[t])/mx*100}%;background:${t==='L'?'#f2a93b':'#d0142c'}"></i></div>`).join('')}</div>`}
-  if(v==='rev'){const w=p.L===p.S?'Empate na escuridão':(p.L>p.S?'As Lanternas venceram':'O ritual se completou');
-    const inf=['L','S'].map((t,ix)=>{const ik=SLOTS.findIndex((x,i)=>i<S.n&&x[2]==='i'&&x[1]===t);if(ik<0)return'';const rt=t==='L'?'S':'L';return `<div class="rv" style="animation-delay:${1.2+ix*1.4}s">O Infiltrado ${t==='L'?'das Lanternas':'da Seita'} era <b class="${rt}">${esc(nm(ik))}</b>${S.votes[t]==='no'?'<span class="tag2">Mestre da Escuridão</span>':S.votes[t]==='ok'?`<span class="tag2" style="color:#f2a93b">Desmascarado${(urna(t).find(y=>y.k===ik)||{}).n?' com '+(urna(t).find(y=>y.k===ik).n)+(urna(t).find(y=>y.k===ik).n===1?' voto':' votos'):''}</span>`:''}</div>`}).join('');
-    s.innerHTML=`<div class="k">Revelação</div>${gl(w)}${teams(p)}<div class="revl">${inf}</div>`}
   ctlR();
 }
-function ctlR(){$('ctl').innerHTML=TVS.map(([id,n])=>`<button class="b s" data-tv="${id}" ${S.tv===id?'style="border-color:var(--red)"':''}>${n}</button>`).join('')+'<button class="b s" data-tv="x">Sair</button>'}
+function ctlR(){$('ctl').innerHTML=TVS.map(([id,n])=>`<button class="b s" data-tv="${id}" ${S.tv===id?'style="border-color:var(--red)"':''}>${n}</button>`).join('')+(S.tv==='rev'?'<button class="b s p" data-tv="prox">Próxima revelação</button>':'')+`<button class="b s" data-tv="som">Som: ${SOM.mudo()?'desligado':'ligado'}</button>`+'<button class="b s" data-tv="x">Sair</button>'}
 $('ghosts').innerHTML=GW.map((w,i)=>`<div class="ghost" style="top:${8+i*14}%;left:${(i*37)%60-10}%;animation-delay:${i*1.5}s">${w}</div>`).join('');
 let revK=0;document.addEventListener('keydown',e=>{if($('tvo').hidden)return;const p=['ArrowRight','PageDown'].includes(e.key)?1:['ArrowLeft','PageUp'].includes(e.key)?-1:0;if(!p)return;e.preventDefault();
   if(S.tv==='duelo'||S.tv==='d20'){if(abertoNaTv())return;trocaTv(S.volta||S.sl||'intro');return}
+  if(S.tv==='rev'){andaRev(p);return}
   const i=SLD.indexOf(S.tv);if(i<0){trocaTv(S.sl||'intro');return}
   const t=SLD[i+p];if(!t)return;if(t==='rev'&&!revK){$('dica').hidden=false;revK=setTimeout(()=>{revK=0;$('dica').hidden=true},4000);return}
   clearTimeout(revK);revK=0;$('dica').hidden=true;trocaTv(t)});
 let idleT;const wake=()=>{$('tvo').classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>$('tvo').classList.add('idle'),3000)};
 $('tvo').addEventListener('pointermove',wake);$('tvo').addEventListener('pointerdown',wake);
-$('tv').addEventListener('click',()=>{$('tvo').hidden=false;lastTv=null;seen=S.roll?S.roll.id:null;vistos=null;tvR();wake();try{document.documentElement.requestFullscreen?.().catch(()=>{})}catch(e){}});
-$('ctl').addEventListener('click',e=>{const t=e.target.dataset.tv;if(!t)return;if(t==='x'){$('tvo').hidden=true;D20.stop();clearInterval(fightT);duKey=null;try{document.exitFullscreen?.().catch(()=>{})}catch(x){}return}trocaTv(t)});
+$('tv').addEventListener('click',()=>{SOM.on();rvK=null;$('tvo').hidden=false;lastTv=null;seen=S.roll?S.roll.id:null;vistos=null;tvR();wake();try{document.documentElement.requestFullscreen?.().catch(()=>{})}catch(e){}});
+$('ctl').addEventListener('click',e=>{const t=e.target.dataset.tv;if(!t)return;if(t==='som'){SOM.muda();ctlR();return}if(t==='prox'){andaRev(1);return}if(t==='x'){paraRv();rvK=null;$('tvo').hidden=true;D20.stop();clearInterval(fightT);duKey=null;try{document.exitFullscreen?.().catch(()=>{})}catch(x){}return}trocaTv(t)});
 
 $('rstTop').addEventListener('click',()=>{$('rstc').innerHTML=' <button class="b s p" id="rstY">Confirmar: apagar tudo</button> <button class="b s" id="rstN">Cancelar</button>'});
 $('rstc').addEventListener('click',e=>{if(e.target.id==='rstY'){S=blank();$('rstc').innerHTML='';$('res').textContent='Jogo zerado.';$('res').className='res ok';save()}if(e.target.id==='rstN')$('rstc').innerHTML=''});

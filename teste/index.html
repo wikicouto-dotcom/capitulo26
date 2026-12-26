@@ -117,6 +117,13 @@ input.f{width:100%;min-height:54px;padding:10px 14px;background:#0a0a0a;color:va
 #gname{text-transform:none;letter-spacing:0;font-size:18px;margin-bottom:10px}
 </style>
 <style>
+.palx{font:400 40px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;color:#ff3a52;overflow-wrap:anywhere}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.5s}
+body[data-cap="2"]::before{opacity:1;background:radial-gradient(ellipse 120% 60% at 50% 106%,#a0061c99,#3a020c55 50%,#0000 78%);animation:pls 3.2s ease-in-out infinite}
+body[data-cap="3"]::before{opacity:1;background:linear-gradient(#0000 25%,#04384fa0 80%,#0a6a86a0);animation:pls 6s ease-in-out infinite}@keyframes pls{50%{opacity:.6}}
+.cine[data-c="1"]{background:radial-gradient(ellipse at 50% 70%,#a0061c,#2a0209 55%,#000)}.cine[data-c="1"] .ck{color:#ffb3bd}
+.cine[data-c="2"]{background:linear-gradient(#010a10,#043044 55%,#0a6a86)}.cine[data-c="2"] .ck{color:#9fe8ff}.cine[data-c="2"]::before{background:#7fe0ff;box-shadow:0 0 40px 8px #1f9cc0}
+.cine[data-c="2"]::after{content:"";position:absolute;left:-50%;width:200%;height:120%;top:100%;border-radius:42%;background:#021a26e6;animation:enche 2.6s ease-in both}@keyframes enche{to{top:58%;transform:rotate(8deg)}}.cine .ck,.cine .cw{position:relative;z-index:2}
 .vbar{position:sticky;top:0;z-index:10;display:block;width:100%;min-height:58px;padding:10px 16px;border:0;background:var(--red);color:#fff;font:400 24px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;cursor:pointer;animation:vp 1.6s ease-in-out infinite}
 .vbar small{display:block;font:600 14px Inter,sans-serif;text-transform:none;margin-top:3px}.vbar.ok{background:#1d3a18;animation:none}
 @keyframes vp{50%{background:#ff2a45}}
@@ -227,7 +234,7 @@ input.f{width:100%;min-height:54px;padding:10px 14px;background:#0a0a0a;color:va
         <div class="role" id="role"></div>
         <p id="rdesc"></p>
         <div class="fala" id="fala"></div>
-        <div id="hab"></div><div id="recs"></div>
+        <div id="hab"></div><div id="pal"></div><div id="recs"></div>
       </div>
     </section>
 
@@ -334,13 +341,13 @@ details li{margin:6px 0}
 {
 const CARDS=[
 {n:'A Fotógrafa',r:'A',q:'A câmera não mente.',h:'Revelação',d:'Tire uma foto de alguém do seu time e mande ao Autor. Ele diz se a pessoa é mesmo do time.',u:'foto'},
-{n:'O Detetive Cansado',r:'A',q:'Já vi esse caso antes.',h:'Interrogatório',d:'Escolha uma pessoa. Ela tem que te contar a missão dela neste capítulo.'},
+{n:'O Detetive Cansado',r:'A',q:'Já vi esse caso antes.',h:'Interrogatório',d:'Investigue uma pessoa em segredo. Você descobre a missão dela, e ela fica sabendo que alguém a investigou.'},
 {n:'A Bibliotecária',r:'K',q:'Toda página tem um lugar.',h:'Página perdida',d:'O Autor te diz em qual cômodo há uma página escondida.'},
 {n:'O Mascarado Sem Nome',r:'K',q:'Ninguém lembra do meu rosto.',h:'Recusa',d:'Recuse um duelo sem dar ponto ao outro time.'},
 {n:'O Zelador do Lago',r:'Q',q:'A água sempre volta.',h:'Maré',d:'Num desempate, você ganha vantagem.'},
 {n:'O Relojoeiro',r:'Q',q:'Sempre falta um minuto.',h:'Hora extra',d:'Seu time pode lançar um duelo a mais neste capítulo.'},
 {n:'A Enfermeira',r:'J',q:'Uma erva verde resolve quase tudo.',h:'Erva verde',d:'Troque a sua missão deste capítulo por outra.',u:'troca'},
-{n:'O Escritor Fantasma',r:'J',q:'Eu escrevi o seu final.',h:'Palavra proibida',d:'Escolha uma palavra. Por 10 minutos, seu time ganha +1 quando o outro time a disser (máximo 3).'},
+{n:'O Escritor Fantasma',r:'J',q:'Eu escrevi o seu final.',h:'Palavra proibida',d:'Escolha uma palavra. Por 10 minutos, marque no celular quem do outro time a disser: +1 cada vez (máximo 3).'},
 {n:'O Vigia do Farol',r:'10',q:'Nada passa pela minha luz.',h:'Luz forte',d:'A próxima página que você achar vale +3 em vez de +2.'},
 {n:'A Sonâmbula',r:'10',q:'Eu vi isso num sonho.',h:'Sussurro',d:'Diga ao Autor quem você acha que é o Infiltrado do seu time. Ele responde "quente" ou "frio".'},
 {n:'O Pianista',r:'9',q:'Eu ouço o que ninguém toca.',h:'Intuição',d:'Peça ao Autor, pessoalmente, uma pista sobre o Infiltrado do seu time.',u:'pessoal'},
@@ -451,7 +458,7 @@ const kk=()=>{if(!$('gate').hidden||!$('lock').hidden)return -1;const c=st.get('
 async function urna(v){const k0=kk();if(k0<0)return null;const code=SLOTS[k0][0],c=new AbortController(),q=setTimeout(()=>c.abort(),7000);let x=null;
   try{x=await fetch(API+'/urna?sala='+SALA+(v?'':'&codigo='+code),v?{method:'POST',body:JSON.stringify({codigo:code,v}),signal:c.signal}:{signal:c.signal}).then(r=>r.ok?r.json():null)}catch(z){}clearTimeout(q);
   if(kk()!==k0||!x)return null;if(eraK!==k0){eraK=k0;votA=votAd=false;recA=null;recL=[]}
-  if(x.rec){recL=x.rec;recsR();avisa()}
+  if(x.rec){recL=x.rec;recsR();palR(x);avisa()}
   const abriu=x.aberta&&!votA;if(!x.aberta&&votA){$('votO').hidden=true;toast('Votação encerrada. Olhe para a TV.')}
   votA=!!x.aberta;if(x.lista||!votA)votM=x.meu;$('vbar').hidden=!votA||(x.lista&&!x.lista.length);if(!votA){votAd=false;return x}if(!x.lista)return x;
   const eu=x.lista.find(p=>p.v===x.meu);$('vbar').className='vbar'+(eu?' ok':'');$('vbar').innerHTML=eu?'Voto registrado<small>Toque para mudar</small>':'Votação aberta<small>Toque aqui para votar no Infiltrado</small>';
@@ -463,24 +470,33 @@ async function urna(v){const k0=kk();if(k0<0)return null;const code=SLOTS[k0][0]
 const treme=()=>{try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}};
 $('vbar').onclick=()=>{$('votO').hidden=false};$('votX').onclick=()=>{votAd=true;$('votO').hidden=true};
 const lidas=()=>{try{return JSON.parse(st.get('lidas')||'[]')}catch(e){return[]}};
-function avisa(){if(!$('recO').hidden)return;const m=recL.find(x=>!x.l&&!lidas().includes(x.id));if(!m)return;recA=m;$('recT').hidden=true;$('recP').hidden=false;$('recB').textContent='Ler agora';$('recO').querySelector('h2').textContent=m.h==='Recado do Autor'?'Recado do Autor':'O Autor respondeu';$('recO').hidden=false;treme()}
-$('recB').onclick=()=>{if(!recA)return;if($('recT').hidden){$('recT').textContent=recA.t;$('recT').hidden=false;$('recP').hidden=true;$('recB').textContent='Entendi, fechar';st.set('lidas',JSON.stringify([...lidas(),recA.id]));posta('/lida',{codigo:SLOTS[eraK][0],id:recA.id}).catch(()=>{});return}
+function avisa(){if(!$('recO').hidden)return;const m=recL.find(x=>!x.l&&!lidas().includes(x.id));if(!m)return;recA=m;$('recT').hidden=true;$('recP').hidden=false;$('recB').textContent='Ler agora';$('recO').querySelector('h2').textContent=m.a||(m.h==='Recado do Autor'?'Recado do Autor':'O Autor respondeu');$('recO').hidden=false;treme()}
+$('recB').onclick=()=>{if(!recA)return;if($('recT').hidden){$('recT').textContent=txM(recA);$('recT').hidden=false;$('recP').hidden=true;$('recB').textContent='Entendi, fechar';st.set('lidas',JSON.stringify([...lidas(),recA.id]));posta('/lida',{codigo:SLOTS[eraK][0],id:recA.id}).catch(()=>{});return}
   $('recO').hidden=true;$('recT').textContent='';recA=null;avisa()};
-function recsR(){const b=$('recs');b.textContent='';if(K<0||K!==eraK)return;const li=lidas();recL.filter(m=>m.l||li.includes(m.id)).forEach(m=>{const d=document.createElement('div');d.className='rcb';d.textContent=m.t;d.prepend(Object.assign(document.createElement('small'),{textContent:m.h}));b.append(d)});
+const txM=m=>m.t+(m.mi>=0?' '+M[m.mi]:'');
+function recsR(){const b=$('recs');b.textContent='';if(K<0||K!==eraK)return;const li=lidas();recL.filter(m=>m.l||li.includes(m.id)).forEach(m=>{const d=document.createElement('div');d.className='rcb';d.textContent=txM(m);d.prepend(Object.assign(document.createElement('small'),{textContent:m.h}));b.append(d)});
   if([0,2,9].includes(K)&&st.get(my('hab'))&&!recL.some(m=>m.h===CARDS[K].h)){const d=document.createElement('p');d.className='mini';d.textContent='A resposta do Autor vai aparecer aqui no jogo.';b.append(d)}}
 $('out').addEventListener('click',()=>{['votO','recO','vbar'].forEach(i=>{$(i).hidden=true});eraK=-1;recL=[]});
 setInterval(()=>{if(!document.hidden)urna()},8000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)urna()});
 async function alvo(e){e.preventDefault();const l=$('hbl');l.textContent='Procurando seu time...';const x=await urna();l.textContent='';const base='#'+SLOTS[K][0]+' #HAB',fim='\n'+CARDS[K].n+' usa: '+CARDS[K].h;
-  if(!x||!x.lista||!x.lista.length){if(x){l.textContent='Ninguém mais do seu time entrou ainda.';return}folha('Não consegui avisar o Autor','Mande pelo WhatsApp e diga quem é a pessoa.',base+fim+'\nSuspeito: ');return}
-  x.lista.forEach(p=>{const a=document.createElement('a');a.className='btn ghost row';a.dataset.hab='';a.textContent=p.nome;a.href=wa(base+' #V'+p.v+fim+'\nSuspeito: '+p.nome);l.append(a)})}
-function habR(){
+  const G=x&&(K===1?x.gente:x.lista),rot=K===1?'Investigar: ':'Suspeito: ';if(!G||!G.length){if(x){l.textContent=K===1?'Ninguém liberou um capítulo ainda. Tente daqui a pouco.':'Ninguém mais do seu time entrou ainda.';return}folha('Não consegui avisar o Autor','Mande pelo WhatsApp e diga quem é a pessoa.',base+fim+'\n'+rot);return}
+  l.textContent=K===1?'Quem você quer investigar?':'De quem você desconfia?';G.forEach(p=>{const a=document.createElement('a');a.className='btn ghost row';a.dataset.hab='';a.textContent=p.nome;a.href=wa(base+' #V'+p.v+fim+'\n'+rot+p.nome);l.append(a)})}
+let palK='';
+function palR(x){const b=$('pal');if(K!==7||!x||!x.pal){b.textContent='';palK='';return}const p=x.pal,n=p.n.filter(q=>q.ok!==false).length,k=JSON.stringify([p,x.gente]);if(k===palK)return;palK=k;b.textContent='';
+  const h=(t,c,s)=>{const e=document.createElement(t);e.className=c;e.textContent=s;b.append(e);return e},hm=t=>new Date(t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}).replace(':','h');
+  h('div','habn','Sua palavra proibida');h('div','palx',p.x);h('p','mini',p.fim?'O tempo acabou.':n>=3?'Você já marcou 3 vezes.':`Vale até ${hm(p.ate)}. ${n} de 3 marcadas.`);
+  p.n.forEach(q=>h('div','rcb',`${hm(q.id)} · ${q.nome} · ${q.ok===null?'o Autor vai conferir':q.ok?'valeu +1':'não valeu'}`));
+  if(p.fim||n>=3)return;const bt=h('button','btn','Alguém falou!');bt.type='button';bt.style.marginTop='12px';const l=h('div','mini','');l.hidden=true;bt.onclick=()=>{l.hidden=!l.hidden};
+  l.append('Quem falou a palavra?');(x.gente||[]).forEach(g=>{const a=document.createElement('a');a.className='btn ghost row';a.textContent=g.nome;a.href=wa('#'+SLOTS[7][0]+' #PAL #V'+g.v+'\nDisse a palavra: '+g.nome);a.addEventListener('click',()=>setTimeout(()=>{l.hidden=true},60));l.append(a)})}
+const AMB=()=>{document.body.dataset.cap=K>=0?unlocked():0};
+function habR(){AMB();
   const c=CARDS[K],code=SLOTS[K][0],ok=st.get(my('hab')),h=$('hab');
   if(c.u==='passiva'){h.innerHTML='<div class="habn">Habilidade sempre ativa</div><p>Você não precisa fazer nada. O Autor cuida do truque.</p>';return}
   if(c.u==='pessoal'){h.innerHTML='<div class="habn">Uma vez na festa</div><p>Esta só vale pessoalmente. Chame o Couto num canto.</p>';return}
   const cap=unlocked()-1,troca=c.u==='troca';
   if(troca&&!ok&&(cap<0||st.get(my('m'+cap)))){h.innerHTML=`<div class="habn">Uma vez na festa</div><p>${cap<0?'Libere o capítulo 1 para poder trocar.':'Você já cumpriu a missão deste capítulo.'}</p>`;return}
-  if(!ok&&K===9){h.innerHTML='<div class="habn">Uma vez na festa</div><button class="btn" id="hbb" type="button">Usar '+c.h+'</button><div id="hbl" class="mini"></div>';$('hbb').onclick=alvo;return}
+  if(!ok&&(K===9||K===1)){h.innerHTML='<div class="habn">Uma vez na festa</div><button class="btn" id="hbb" type="button">Usar '+c.h+'</button><div id="hbl" class="mini"></div>';$('hbb').onclick=alvo;return}
   if(!ok&&K===7){h.innerHTML='<div class="habn">Uma vez na festa</div><form id="hbf"><input class="f" id="hbp" maxlength="30" placeholder="Qual palavra?" aria-label="Palavra proibida" autocomplete="off" style="text-transform:none;letter-spacing:0;font-size:18px;margin-bottom:10px"><button class="btn">Usar '+c.h+'</button></form>';
     $('hbf').onsubmit=e=>{e.preventDefault();const p=$('hbp').value.trim();if(!p){$('hbp').focus();return}const a=document.createElement('a');a.dataset.hab='';a.hidden=true;a.href=wa('#'+code+' #HAB\n'+c.n+' usa: '+c.h+'\nPalavra: '+p);h.append(a);a.click()};return}
   const u=wa(`#${code} #HAB${troca?' #C'+(+(ok?st.get(my('troca')):cap)+1):''}\n${c.n} usa: ${c.h}${c.u==='foto'?'\n(mando a foto em seguida)':''}`);
@@ -495,7 +511,7 @@ function tabs(){
 }
 const act=(ok,k,u)=>ok?`<div class="stamp">Cumprida</div><a class="again" href="${u}">Não chegou? Enviar de novo</a>`:`<a class="btn" data-k="${k}" href="${u}">Missão cumprida</a>`;
 function chapterIn(c){
-  const o=$('cine');$('cineK').textContent='Capítulo '+(c+1);$('cineT').textContent=CH[c];$('cineT').dataset.t=CH[c];
+  const o=$('cine');o.dataset.c=c;$('cineK').textContent='Capítulo '+(c+1);$('cineT').textContent=CH[c];$('cineT').dataset.t=CH[c];
   o.hidden=false;o.classList.remove('go');void o.offsetWidth;o.classList.add('go');flash();
   let done=false;const end=()=>{if(done)return;done=true;o.hidden=true;o.onclick=null;tabC=c;tabs();oi();$('tabs').scrollIntoView({block:'center'})};
   o.onclick=end;setTimeout(end,2600);
@@ -579,13 +595,13 @@ let toT;const toast=(t,c)=>{const x=$('toast');x.hidden=true;void x.offsetWidth;
 const folha=(h,p,t)=>{$('toast').hidden=true;$('shH').textContent=h;$('shP').textContent=p;$('shT').value=t;$('shW').href=wa(t);$('shC').textContent='Copiar mensagem';$('sheet').hidden=false};
 const posta=(rota,o)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),7000);return fetch(API+rota+'?sala='+SALA,{method:'POST',body:JSON.stringify(o),signal:c.signal}).then(r=>{if(!r.ok)throw 0;return r.json()}).finally(()=>clearTimeout(t))};
 function oi(){posta('/oi',{codigo:SLOTS[K][0],nome:st.get('nome')||'',cap:unlocked()}).catch(()=>{})}
-const DIZ={missao:'Missão registrada!',pagina:'Página registrada! Você chegou primeiro.',hab:'Habilidade usada. O Autor já sabe.',acusa:'Acusação enviada. Aguarde o Autor.',duelo:'Duelo lançado! Olhe para a TV.',repetida:'Isso já estava registrado.',pega:'Tarde demais: outra pessoa já reivindicou esta página.',duelo_aberto:'Já tem um duelo rolando. Espere ele terminar.'};
+const DIZ={missao:'Missão registrada!',pagina:'Página registrada! Você chegou primeiro.',hab:'Habilidade usada. O Autor já sabe.',acusa:'Acusação enviada. Aguarde o Autor.',duelo:'Duelo lançado! Olhe para a TV.',repetida:'Isso já estava registrado.',pega:'Tarde demais: outra pessoa já reivindicou esta página.',duelo_aberto:'Já tem um duelo rolando. Espere ele terminar.',palavra:'Marcado! O Autor vai conferir.',pal_fim:'O tempo da palavra acabou.',pal_max:'Você já marcou 3 vezes.',sem_cap:'Essa pessoa ainda não liberou um capítulo.'};
 const indo=new Set();
 document.addEventListener('click',async e=>{const a=e.target.closest('a[href^="https://wa.me/"]');if(!a||e.defaultPrevented||'wa' in a.dataset)return;e.preventDefault();
   const t=decodeURIComponent(a.href.split('text=')[1]);if(indo.has(t))return;indo.add(t);toast('Enviando ao Autor...','ir');let r=null;
   for(let i=0;i<2&&!r;i++)try{r=await posta('/enviar',{texto:t})}catch(x){}
   indo.delete(t);
-  if(r&&DIZ[r.cod]){toast(DIZ[r.cod],r.ok?'':'no');if(r.cod==='hab'&&K>=0&&CARDS[K].u==='foto')setTimeout(()=>folha('Agora mande a foto','Abra o WhatsApp e envie a foto da pessoa ao Couto. A resposta chega aqui no jogo.','#'+SLOTS[K][0]+' Foto para a Revelação'),1200)}
+  if(r&&DIZ[r.cod]){if('hab' in a.dataset||r.cod==='palavra')urna();if(r.cod==='sem_cap')setTimeout(()=>{st.set(my('hab'),'');habR();recsR()},900);toast(DIZ[r.cod],r.ok?'':'no');if(r.cod==='hab'&&K>=0&&CARDS[K].u==='foto')setTimeout(()=>folha('Agora mande a foto','Abra o WhatsApp e envie a foto da pessoa ao Couto. A resposta chega aqui no jogo.','#'+SLOTS[K][0]+' Foto para a Revelação'),1200)}
   else folha('Não consegui avisar o Autor','A internet pode ter caído. Mande pelo WhatsApp, funciona igual.',t)});
 $('shC').addEventListener('click',async()=>{const t=$('shT');let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){t.focus();t.select();t.setSelectionRange(0,999);try{ok=document.execCommand('copy')}catch(x){}}$('shC').textContent=ok?'Copiada! Cole no WhatsApp':'Segure o texto acima para copiar'});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)$('sheet').hidden=true});
