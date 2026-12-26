@@ -259,6 +259,13 @@ details li{margin:6px 0}
       </div>
     </section>
 
+    <section class="acts" id="votS">
+      <h3>Votação final</h3>
+      <p class="muted" id="votP">Quando o Autor abrir a votação, você escolhe aqui quem é o Infiltrado do seu time.</p>
+      <div id="votL"></div>
+      <button class="btn ghost" id="votB" type="button" style="margin-top:10px">Ver se a votação abriu</button>
+    </section>
+
     <section class="pgf">
       <h3>Achou uma página?</h3>
       <p class="muted">Aponte a câmera do celular para o QR code dela. Se não abrir, digite aqui o título escrito na página.</p>
@@ -275,7 +282,7 @@ details li{margin:6px 0}
         <li>Ninguém pode perguntar a fala secreta a outra pessoa.</li>
         <li>Sua carta tem um personagem e uma habilidade, que quase sempre vale uma vez só. Interprete se quiser.</li>
         <li>Achou uma página do manuscrito com QR code? Escaneie. Seita rasga, Lanternas guardam. Quem mandar primeiro leva +2.</li>
-        <li>No fim, cada time vota em quem é o Infiltrado do próprio time.</li>
+        <li>No fim, cada um vota aqui pelo celular em quem é o Infiltrado do próprio time.</li>
       </ol>
     </details>
   </main>
@@ -422,7 +429,7 @@ function open(k){
   $('duelo').href=wa(`#${code} #DUELO\n${T.n} desafia o time adversário para um duelo!`);
   $('riv').hidden=true;$('duelo').onclick=rivais;
   $('acc').onclick=e=>{const n=$('accn').value.trim();if(!n){e.preventDefault();$('accn').focus();return}st.set(my('acc'),n);$('accn').readOnly=true;setTimeout(()=>{$('acc').textContent='Reenviar minha acusação'},400);$('acc').href=wa(`#${code} #ACUSA\nAcho que o Vidente é: ${n}`)};
-  tabs();oi();
+  tabs();oi();votA=false;$('votL').textContent='';$('votB').hidden=false;if(unlocked()>=3)urna();
 }
 
 async function rivais(e){e.preventDefault();const d=$('riv'),l=$('rivl'),[code,t]=SLOTS[K];if(!d.hidden){d.hidden=true;return}
@@ -433,6 +440,19 @@ Desafio do time ${TEAM[t].n}.`);return}
   $('rivp').textContent=x.length?'Quem você quer desafiar?':'Ninguém do outro time entrou ainda. Tente daqui a pouco.';
   x.forEach(p=>{const a=document.createElement('a');a.className='btn ghost row';a.textContent=p.nome;a.href=wa(`#${code} #DUELO #V${p.v}
 Desafio: ${p.nome}`);a.addEventListener('click',()=>setTimeout(()=>{d.hidden=true},50));l.append(a)})}
+let votA=false;
+async function urna(v){if(K<0)return;const code=SLOTS[K][0],k0=K,c=new AbortController(),q=setTimeout(()=>c.abort(),7000);let x=null;
+  try{x=await fetch(API+'/urna?sala='+SALA+(v?'':'&codigo='+code),v?{method:'POST',body:JSON.stringify({codigo:code,v}),signal:c.signal}:{signal:c.signal}).then(r=>r.ok?r.json():null)}catch(z){}clearTimeout(q);
+  if(K!==k0)return null;if(!x)return null;
+  if(x.aberta&&!votA&&!v){toast('A votação começou!');$('votS').scrollIntoView({block:'center',behavior:'smooth'})}
+  votA=!!x.aberta;const l=$('votL');l.textContent='';$('votB').hidden=votA;
+  if(!votA){$('votP').textContent=x.meu?'Votação encerrada. Olhe para a TV.':'Quando o Autor abrir a votação, você escolhe aqui quem é o Infiltrado do seu time.';return x}
+  if(!x.lista){return x}
+  $('votP').textContent=!x.lista.length?'Ninguém mais do seu time entrou no jogo.':x.meu?'Voto registrado. Você pode mudar até o Autor encerrar.':'Quem é o Infiltrado do seu time? Não mostre a tela.';
+  x.lista.forEach(p=>{const b=document.createElement('button');b.type='button';b.className='btn row'+(x.meu===p.v?'':' ghost');b.textContent=(x.meu===p.v?'✓ ':'')+p.nome;b.setAttribute('aria-pressed',x.meu===p.v);b.onclick=async()=>{b.disabled=true;const y=await urna(p.v);toast(y&&y.ok?'Voto registrado!':y?'A votação já encerrou.':'Sem internet. Tente de novo ou avise o Autor.',y&&y.ok?'':'no');b.disabled=false};l.append(b)});return x}
+$('votB').onclick=async()=>{const x=await urna();if(!x)toast('Sem internet. Tente de novo.','no');else if(!x.aberta)toast('A votação ainda não está aberta.','no')};
+setInterval(()=>{if(K>=0&&!document.hidden&&!$('app').hidden&&unlocked()>=3)urna()},15000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&K>=0&&unlocked()>=3)urna()});
 function habR(){
   const c=CARDS[K],code=SLOTS[K][0],ok=st.get(my('hab')),h=$('hab');
   if(c.u==='passiva'){h.innerHTML='<div class="habn">Habilidade sempre ativa</div><p>Você não precisa fazer nada. O Autor cuida do truque.</p>';return}
