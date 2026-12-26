@@ -138,7 +138,8 @@ input.f{width:100%;min-height:54px;padding:10px 14px;background:#0a0a0a;color:va
     <h1 id="lkT"><span class="gl" data-t="Ainda não">Ainda não</span></h1>
     <p class="tw" id="ltw"></p>
     <div class="cd" role="timer" aria-live="off"><div><b id="cdD">00</b><span>dias</span></div><div><b id="cdH">00</b><span>horas</span></div><div><b id="cdM">00</b><span>min</span></div><div><b id="cdS">00</b><span>seg</span></div></div>
-    <div class="when">Sábado · 26/12 · 15h</div>
+    <div class="when">Sábado · 26/12 · 17h</div>
+    <p class="mini" style="color:#f2a93b;font-weight:700">Novo horário: a festa agora começa às 17h.</p>
     <button class="btn" id="ib1" type="button" style="margin-top:14px" hidden>Instalar no celular</button>
     <p class="mini">Guarde esta página. No dia, você vai digitar aqui o código do seu papel lacrado.</p>
   </section>
@@ -482,7 +483,7 @@ function showArt(a){
 $('af').addEventListener('submit',e=>{e.preventDefault();const k=find($('acode').value);if(k<0){$('aerr').textContent='Código não encontrado. Confira o papel.';return}$('aerr').textContent='';st.set('code',SLOTS[k][0]);route()});
 $('aback').addEventListener('click',()=>{history.replaceState(null,'',location.pathname+location.search);route(true)});
 
-const OPEN_AT=new Date('2026-12-26T15:00:00-03:00').getTime();
+const OPEN_AT=new Date('2026-12-26T17:00:00-03:00').getTime();
 if(Date.now()>=OPEN_AT&&st.get('teste')==='1')st.clear();
 function isOpen(){return Date.now()>=OPEN_AT||st.get('teste')==='1'}
 function bar(){$('tbar').hidden=!(st.get('teste')==='1'&&Date.now()<OPEN_AT)}
