@@ -54,6 +54,7 @@ input.i,select.i,textarea.i{width:100%;min-height:44px;padding:8px 12px;backgrou
 .av>span{flex:1 1 220px}.av b{color:var(--amb)}@keyframes avin{from{opacity:0;transform:translateY(-10px)}}
 .tvc{background:var(--card);border:1px solid var(--line);padding:12px 16px;margin-bottom:16px}.tvc b{font-size:14px}.tvc div{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .pres{font-size:12px;color:var(--ok);grid-column:1/-1;margin-top:-4px}.pres.no{color:var(--dim)}
+.rf{display:flex;gap:8px;flex:1 1 100%}.rf .i{flex:1}
 .b.on{border-color:var(--red);background:#1c0509}
 </style>
 <div class="login" id="login" hidden><form id="lf"><h1>Painel do Autor</h1><p id="lp">Digite a sua senha. Este aparelho vai lembrar dela.</p><input class="i" id="ls" type="password" autocomplete="current-password" aria-label="Senha" required><button class="b p">Entrar</button></form></div>
@@ -357,9 +358,9 @@ const realT=k=>SLOTS[k][2]==='i'?(SLOTS[k][1]==='L'?'S':'L'):SLOTS[k][1];
 const roleN={m:'Membro',v:'Vidente',i:'Infiltrado'};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const blank=()=>({n:8,names:{},log:[],duels:[],accs:[],votes:{L:null,S:null},hint:{L:false,S:false},ch:0,tv:'intro',habs:[],adv:{L:false,S:false},roll:null,arena:null,avisos:[],seen:{},plc:null,volta:null,vot:false,vt:{},capT:{},sl:null});
+const blank=()=>({n:8,names:{},log:[],duels:[],accs:[],votes:{L:null,S:null},hint:{L:false,S:false},ch:0,tv:'intro',habs:[],adv:{L:false,S:false},roll:null,arena:null,avisos:[],seen:{},plc:null,volta:null,vot:false,vt:{},capT:{},sl:null,msgs:[]});
 const API='https://capitulo26.wikinerds22.workers.dev',SALA=new URLSearchParams(location.search).get('sala')==='teste'?'teste':'festa',CK='c26_autor_'+SALA;
-const LISTAS=['log','duels','accs','habs','avisos'],J=JSON.stringify,obj=x=>x&&typeof x==='object'&&!Array.isArray(x),cp=x=>JSON.parse(J(x));
+const LISTAS=['log','duels','accs','habs','avisos','msgs'],J=JSON.stringify,obj=x=>x&&typeof x==='object'&&!Array.isArray(x),cp=x=>JSON.parse(J(x));
 function merge(B, N, C) {
   const R = { ...C };
   for (const q of new Set([...Object.keys(B), ...Object.keys(N)])) {
@@ -381,7 +382,7 @@ function merge(B, N, C) {
 let S=blank(),base=blank(),tab='jog',senha='',voo=false,ws=null;
 try{senha=localStorage.getItem('c26_senha')||''}catch(e){}
 const guarda=()=>{try{localStorage.setItem(CK,J({S,base}))}catch(e){}};
-const digitando=()=>{const a=document.activeElement;return a&&a.dataset&&a.dataset.nm!==undefined};
+const digitando=()=>{const a=document.activeElement;return a&&a.dataset&&(a.dataset.nm!==undefined||a.id==='mT'||a.id==='mK')};
 function liga(v){$('off').hidden=v;$('sync').textContent=v?'Conectado':'Sem conexão'}
 function recebe(srv,de){const novos=srv.log.filter(e=>e.type!=='x'&&!S.log.some(x=>x.id===e.id));
   S=Object.assign(blank(),merge(de||base,S,srv));base=Object.assign(blank(),cp(srv));guarda();liga(true);
@@ -398,14 +399,28 @@ setInterval(()=>{if(!ws||ws.readyState!==1)busca()},5000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)busca()});
 function entra(m){senha='';if(m)$('lp').textContent=m;$('login').hidden=false;$('ls').focus()}
 $('lf').addEventListener('submit',async e=>{e.preventDefault();senha=$('ls').value.trim();try{const s=await pede('GET');try{localStorage.setItem('c26_senha',senha)}catch(x){}$('login').hidden=true;recebe(s);abreWs()}catch(x){if(senha)$('lp').textContent='Não consegui conectar. Verifique a internet.'}});
-const AV={duelo:(k,a)=>`<b>Duelo!</b> ${esc(nm(k))} desafiou ${a.r>=0?esc(nm(a.r)):'o outro time'}. Marque o vencedor em Duelos.`,acusa:k=>`<b>Acusação!</b> ${esc(nm(k))} acha que descobriu o Vidente. Resolva em Duelos.`,hab:k=>`<b>${CARDS[k].h}</b> · ${esc(nm(k))} (${CARDS[k].n}). ${esc(tip(k))}`};
-function avR(){$('avs').innerHTML=S.avisos.map(a=>`<div class="av"><span>${AV[a.tipo]?AV[a.tipo](a.k,a):''}</span>${a.tipo==='hab'?'':'<button class="b s" data-irdue>Abrir Duelos</button>'}<button class="b s" data-av0="${a.id}">Feito</button></div>`).join('')}
+const AV={duelo:(k,a)=>`<b>Duelo!</b> ${esc(nm(k))} desafiou ${a.r>=0?esc(nm(a.r)):'o outro time'}. Marque o vencedor em Duelos.`,acusa:k=>`<b>Acusação!</b> ${esc(nm(k))} acha que descobriu o Vidente. Resolva em Duelos.`,hab:(k,a)=>`<b>${CARDS[k].h}</b> · ${esc(nm(k))} (${CARDS[k].n}). ${a.r>=0?`Escolheu <b>${esc(nm(a.r))}</b>. `:''}${a.x?`Palavra: <b>${esc(a.x)}</b>. `:''}${esc(tip(k))}`};
+function manda(k,h,t,hab){t=String(t).trim().slice(0,300);if(!t)return false;S.msgs.push({id:Date.now(),k,h,t,...(hab?{hab:1}:{})});return true}
+const CERTO=a=>a.k===9&&a.r>=0?(a.r===inf('S')?'Quente':'Frio'):'';
+const RESP={0:[['É do time','A pessoa da foto é mesmo do seu time.'],['Não é do time','A pessoa da foto NÃO é do seu time.']],9:[['Quente','Quente.'],['Frio','Frio.']]};
+function respR(a){if(a.tipo!=='hab')return'';if(RESP[a.k])return RESP[a.k].map((x,i)=>`<button class="b s ${CERTO(a)===x[0]?'p':''}" data-rq="${a.id}" data-i="${i}">${x[0]}</button>`).join('');
+  return a.k===2?`<form class="rf" data-rf="${a.id}"><input class="i" data-ri="${a.id}" maxlength="120" placeholder="Onde está? Ex.: na cozinha" aria-label="Onde está a página"><button class="b s p">Responder</button></form>`:''}
+let avH='';function avR(){const h=S.avisos.map(a=>`<div class="av"><span>${AV[a.tipo]?AV[a.tipo](a.k,a):''}</span>${respR(a)}${a.tipo==='hab'?'':'<button class="b s" data-irdue>Abrir Duelos</button>'}<button class="b s" data-av0="${a.id}">Feito</button></div>`).join('');
+  if(h===avH)return;avH=h;const v={},f=document.activeElement,q=f&&f.dataset?f.dataset.ri:0;document.querySelectorAll('[data-ri]').forEach(x=>{v[x.dataset.ri]=x.value});$('avs').innerHTML=h;
+  document.querySelectorAll('[data-ri]').forEach(x=>{x.value=v[x.dataset.ri]||'';if(q===x.dataset.ri)x.focus()})}
+$('avs').addEventListener('submit',e=>{e.preventDefault();const id=e.target.dataset.rf,a=find(S.avisos,id),t=e.target.querySelector('input').value.trim();if(!a||!t)return;manda(a.k,CARDS[a.k].h,'Procure a página aqui: '+t,1);S.avisos=S.avisos.filter(x=>x!==a);save()});
+$('avs').addEventListener('click',e=>{const d=e.target.dataset;if(!d.rq)return;const a=find(S.avisos,d.rq);if(!a)return;manda(a.k,CARDS[a.k].h,RESP[a.k][d.i][1],1);S.avisos=S.avisos.filter(x=>x!==a);save()});
+let mD={k:'',t:''};
+const recado=()=>`<h3>Mensagem secreta</h3><p class="note">Aparece só no celular da pessoa, dentro do jogo. Boa para dar a pista do Vidente.</p><form id="mF" style="display:grid;gap:8px;margin-bottom:22px"><select class="i" id="mK" aria-label="Para quem"><option value="">Para quem?</option>${SLOTS.map((_,i)=>i).filter(i=>S.seen[i]).map(i=>`<option value="${i}" ${mD.k===String(i)?'selected':''}>${esc(nm(i))}</option>`).join('')}</select><input class="i" id="mT" maxlength="300" placeholder="Escreva a mensagem" aria-label="Mensagem" value="${esc(mD.t)}"><button class="b p">Enviar</button></form>${S.msgs.length?`<p class="note">Últimas enviadas</p>${S.msgs.slice(-6).reverse().map(m=>`<div class="li"><span class="t"><b>${esc(nm(m.k))}</b> · ${m.l?'<span style="color:var(--ok)">leu</span>':'ainda não leu'}<br>${esc(m.t)}</span></div>`).join('')}`:''}`;
+$('pane').addEventListener('input',e=>{if(e.target.id==='mT')mD.t=e.target.value;if(e.target.id==='mK')mD.k=e.target.value});
+$('pane').addEventListener('submit',e=>{if(e.target.id!=='mF')return;e.preventDefault();if(mD.k===''||!mD.t.trim())return;manda(+mD.k,'Recado do Autor',mD.t);mD={k:'',t:''};document.activeElement.blur();save()});
 $('avs').addEventListener('click',e=>{const d=e.target.dataset;if(d.av0){S.avisos=S.avisos.filter(x=>String(x.id)!==d.av0);save()}else if('irdue' in d){tab='due';render();$('pane').scrollIntoView({behavior:'smooth'})}});
 let revC=0;function tvbR(){$('tvb').innerHTML=TVS.map(([id,n])=>`<button class="b s ${S.tv===id?'on':''}" data-tvs="${id}">${id==='rev'&&revC?'Confirmar Revelação?':n}</button>`).join('')}
 $('tvb').addEventListener('click',e=>{const t=e.target.dataset.tvs;if(!t)return;if(t==='rev'&&!revC&&S.tv!=='rev'){revC=setTimeout(()=>{revC=0;tvbR()},4000);tvbR();return}clearTimeout(revC);revC=0;trocaTv(t)});
 const SLD=['intro','regras','elenco','c1','r1','c2','r2','c3','r3','vot','rev'];
 function trocaTv(t){if(t==='placar'||/^[cr]\d$/.test(t))S.plc=score();if(/^c\d$/.test(t)&&!S.capT[t[1]])S.capT={...S.capT,[t[1]]:Date.now()};if(t==='vot')S.vot=true;if(t==='rev'&&S.vot)apura();if(t!=='duelo'&&t!=='d20')S.volta=null;if(SLD.includes(t))S.sl=t;S.tv=t;save()}
 const doTime=t=>SLOTS.map((_,i)=>i).filter(i=>SLOTS[i][1]===t&&S.seen[i]);
+const votam=t=>{const a=doTime(t);return a.length>1?a:[]};
 const urna=t=>{const c={};doTime(t).forEach(i=>{const v=S.vt[i];if(v!==undefined)c[v]=(c[v]||0)+1});return Object.entries(c).map(([k,n])=>({k:+k,n})).sort((a,b)=>b.n-a.n)};
 function apura(){S.vot=false;const v={...S.votes};['L','S'].forEach(t=>{const u=urna(t);if(!u.length)return;v[t]=u[1]&&u[1].n===u[0].n?null:u[0].k===inf(t)?'ok':'no'});S.votes=v}
 function venceu(id,x){const d=find(S.duels,id);if(!d)return;const a0=score();d.res=x||null;const a1=score();if(S.plc)S.plc={L:S.plc.L+a1.L-a0.L,S:S.plc.S+a1.S-a0.S};if(x)S.avisos=S.avisos.filter(y=>y.tipo!=='duelo');if(S.tv==='duelo'||S.tv==='d20'){S.arena=d.id;S.tv='duelo'}save()}
@@ -487,7 +502,7 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!
 function pane(){
   const P=$('pane');let h='';
   if(tab==='jog'){
-    h=`<h3>Jogadores</h3><label class="note" for="nsel">Quantas pessoas vão jogar? Aumenta sozinho quando alguém entra.</label><select class="i" id="nsel" style="max-width:200px">${[8,9,10,11,12,13,14].map(n=>`<option ${n===S.n?'selected':''}>${n}</option>`).join('')}</select>
+    h=recado()+`<h3>Jogadores</h3><label class="note" for="nsel">Quantas pessoas vão jogar? Aumenta sozinho quando alguém entra.</label><select class="i" id="nsel" style="max-width:200px">${[8,9,10,11,12,13,14].map(n=>`<option ${n===S.n?'selected':''}>${n}</option>`).join('')}</select>
     <p class="note">${S.n<12?(S.n===11?'Com 11, só as Lanternas têm Vidente.':'Sem Vidente com menos de 11 pessoas.'):'Vidente nos dois times.'} Infiltrado sempre um em cada time.</p>`;
     for(let k=0;k<S.n;k++){const [c,t,r]=SLOTS[k];h+=`<div class="pl"><span>${k+1}</span><span class="c">${c}</span><span><span class="${t}">${t==='L'?'Lanterna':'Seita'}</span>${r!=='m'?`<span class="tag ${r==='i'?'S':'L'}">${roleN[r]}${r==='i'?' → '+(realT(k)==='L'?'Lanterna':'Seita'):''}</span>`:''}</span><input class="i" data-nm="${k}" value="${esc(S.names[k]||'')}" placeholder="Nome de quem pegou" aria-label="Nome do papel ${k+1}"><span class="pres ${S.seen[k]?'':'no'}">${S.seen[k]?`Entrou às ${new Date(S.seen[k].t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})} · ${S.seen[k].cap?'capítulo '+S.seen[k].cap:'ainda sem capítulo'} · ${S.log.filter(e=>e.k===k&&(e.type==='m'||e.type==='i')).length} de 3 missões`:'Ainda não entrou'}</span></div>`}
   }
@@ -524,7 +539,7 @@ function pane(){
   }
   if(tab==='fim'){
     h=`<h3>Votação final</h3><p class="note">Ao abrir, cada um vota pelo celular em alguém do próprio time. O mais votado é a resposta do time. Acertou: +3.</p><div class="li"><span class="t"><b>${S.vot?'Votação aberta':'Votação fechada'}</b></span><span class="bt"><button class="b s ${S.vot?'':'p'}" data-urna="${S.vot?0:1}">${S.vot?'Encerrar e apurar':'Abrir votação na TV'}</button></span></div>`;
-    ['L','S'].forEach(t=>{const u=urna(t),f=doTime(t).filter(i=>S.vt[i]===undefined),em=u[1]&&u[0].n===u[1].n;h+=`<div class="li"><span class="t"><b class="${t}">${TN[t]}</b><br>${u.length?u.map(x=>`${esc(nm(x.k))}: <b>${x.n}</b>`).join(' · '):'Nenhum voto ainda'}${em?'<br><b style="color:var(--amb)">Empate: peça para o time decidir e marque abaixo.</b>':''}${f.length?`<br><span class="muted">Faltam votar: ${f.map(i=>esc(nm(i))).join(', ')}</span>`:''}</span></div>`});
+    ['L','S'].forEach(t=>{const u=urna(t),f=votam(t).filter(i=>S.vt[i]===undefined),em=u[1]&&u[0].n===u[1].n;h+=`<div class="li"><span class="t"><b class="${t}">${TN[t]}</b><br>${u.length?u.map(x=>`${esc(nm(x.k))}: <b>${x.n}</b>`).join(' · '):'Nenhum voto ainda'}${em?'<br><b style="color:var(--amb)">Empate: peça para o time decidir e marque abaixo.</b>':''}${f.length?`<br><span class="muted">Faltam votar: ${f.map(i=>esc(nm(i))).join(', ')}</span>`:''}</span></div>`});
     h+='<h3 style="margin-top:18px">Resultado</h3><p class="note">Preenchido na apuração. Você pode mudar.</p>';
     ['L','S'].forEach(t=>{const ik=SLOTS.findIndex((s,i)=>i<S.n&&s[2]==='i'&&s[1]===t);h+=`<div class="li"><span class="t"><b class="${t}">${TN[t]}</b> · Infiltrado: ${ik>=0?esc(nm(ik)):'-'}${S.votes[t]?` · <b>${S.votes[t]==='ok'?'Acertaram +3':'Erraram'}</b>`:''}</span><span class="bt"><button class="b s" data-vt="${t}" data-v="ok">Acertaram</button><button class="b s" data-vt="${t}" data-v="no">Erraram</button></span></div>`});
     h+=`<h3 style="margin-top:22px">Zerar o jogo</h3><p class="note">Apaga nomes, pontos e duelos. Use só para testar antes da festa.</p><button class="b" id="rst">Zerar tudo</button><span id="rsc"></span>`;
@@ -570,15 +585,15 @@ const GW=['Escuridão','Ritual','Lanterna','Máscara','Lago','Manuscrito'];
 let vistos=null,fila=[],novT=0;
 const AO_VIVO=['intro','regras','elenco','c1','c2','c3','r1','r2','r3','placar'];
 function tvX(){
-  const e=[...S.log.filter(x=>x.type!=='x'),...S.habs.map(h=>({id:h.id,type:'h'}))];
+  const e=[...S.log.filter(x=>x.type!=='x'),...S.habs.map(h=>({id:h.id,type:'h'})),...S.msgs.filter(m=>m.hab).map(m=>({id:m.id,type:'r'}))];
   if(!vistos)vistos=new Set(e.map(x=>x.id));
   else for(const x of e)if(!vistos.has(x.id)){vistos.add(x.id);const n=8-S.log.filter(y=>y.type==='a').length;
-    fila.push(x.type==='a'?['qr','Página encontrada',ART[x.a]+(n>1?`. Faltam ${n}.`:n?'. Falta só uma!':'. Era a última!')]:x.type==='h'?['card','Habilidade usada','Alguém virou o jogo.']:['msg','Missão cumprida','Alguém está um passo à frente.'])}
+    fila.push(x.type==='a'?['qr','Página encontrada',ART[x.a]+(n>1?`. Faltam ${n}.`:n?'. Falta só uma!':'. Era a última!')]:x.type==='r'?['msg','O Autor respondeu','Alguém tem um segredo no celular.']:x.type==='h'?['card','Habilidade usada','Alguém virou o jogo.']:['msg','Missão cumprida','Alguém está um passo à frente.'])}
   if(fila.length>5)fila=fila.slice(-5);
   const s=$('strip'),cap=/^c\d$/.test(S.tv);s.hidden=!cap;
   if(cap){const p=S.plc||{L:0,S:0},mi=S.log.filter(x=>x.type==='m'||x.type==='i').length,pg=S.log.filter(x=>x.type==='a').length;
     s.innerHTML=`<div class="L"><b>${p.L}</b>Lanternas</div><div><b>${mi}</b>${mi===1?'missão':'missões'}</div><div><b>${pg}/8</b>páginas</div><div class="S"><b>${p.S}</b>Seita</div>`}
-  if(S.tv==='vot')['L','S'].forEach(t=>{const e=$('v'+t);if(!e)return;const a=doTime(t),n=a.filter(i=>S.vt[i]!==undefined).length;e.textContent=n+'/'+a.length;$('b'+t).style.width=(a.length?n/a.length*100:0)+'%';$('f'+t+'v').textContent=a.length&&n===a.length?'Todos votaram':a.length-n===1?'Falta 1 voto':`Faltam ${a.length-n} votos`});
+  if(S.tv==='vot')['L','S'].forEach(t=>{const e=$('v'+t);if(!e)return;const a=votam(t),n=a.filter(i=>S.vt[i]!==undefined).length;e.textContent=n+'/'+a.length;$('b'+t).style.width=(a.length?n/a.length*100:0)+'%';$('f'+t+'v').textContent=!a.length?'Precisa de 2 pessoas no time':n===a.length?'Todos votaram':a.length-n===1?'Falta 1 voto':`Faltam ${a.length-n} votos`});
   proxima();
 }
 function proxima(){const n=$('nov');if(novT||!fila.length||$('tvo').hidden||!AO_VIVO.includes(S.tv))return;const [i,a,b]=fila.shift();
